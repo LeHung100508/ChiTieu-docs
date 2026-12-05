@@ -1,9 +1,9 @@
 # Tiến độ ChiTieu Android
 
 - **Repo GitHub:** https://github.com/LeHung100508/ChiTieu.git
-- **Task hiện tại:** S1-07 (lượt Android S1)
+- **Task hiện tại:** S1-08 (lượt Android S1)
 - **Lượt hiện tại:** Android S1 (iOS iS0 đóng 2026-11-21, đạt Cổng 1; lượt sau: iOS iS1). Ngày 2026-11-12 người dùng đổi thứ tự luân phiên thành iSn ngay sau Sn, để giữ nhịp iOS sau iL. iL đóng ngày 2026-11-12. S0 đóng ngày 2026-11-01, S0-15 dời sang trước S5. Thứ tự luân phiên xem mục 13.3 của `docs/luat-agent.md`
-- **Cập nhật lần cuối:** 2026-12-04
+- **Cập nhật lần cuối:** 2026-12-05
 
 Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xong. Quy trình xem `docs/luat-agent.md`.
 
@@ -39,7 +39,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | S1-04 | Test DAO và khung migration | 1,5 | Xong | 2026-11-30 | Bản mẫu cho iS1. Room in-memory + Robolectric (@Config sdk 35) + Turbine + MigrationTestHelper (schemas/ là assets của test); 34/34 test, chứng minh FK RESTRICT/CASCADE/SET_NULL, upsert không trùng, FTS trigger. Coroutines 1.11.0: catalog trước ghi 1.11.1, bản này không tồn tại trên Maven Central. Rà soát 1 lần + rà lại |
 | S1-05 | Danh mục mặc định | 1,5 | Xong | 2026-11-30 | Bản mẫu cho iS1. 13 chi + 5 thu, seedKey khớp từ điển parser (other_expense là khóa dự phòng), tên vi/en trong resource của core:database, CategorySeeder dùng IGNORE; 39/39 test. Chốt: MVP không có danh mục con mặc định ("Ăn uống › Cà phê" trong mockup là danh mục người dùng tạo); tên "Khác" theo FR-04. Cho S1-06: chỉ seed một lần (không seed mỗi lần mở app vì sẽ tạo lại danh mục đã xóa); chuyển ánh xạ seedKey → StringRes ra khỏi core:database. Rà soát 1 lần + 2 lần rà lại |
 | S1-06 | Repository và Hilt | 2 | Xong | 2026-12-04 | Bản mẫu cho iS1. 6 Repository + OfflineFirst*Repository (hàm thuần rollUpCategoryTotals cộng dồn danh mục con vào cha dùng chung với FakeTransactionStatsRepository, minHits = 2 ở KeywordRuleRepository, chặn xóa danh mục còn giao dịch/con ở CategoryRepository, upsertWallet luôn trả id ví); DispatchersModule + DatabaseModule (seed onCreate 1 lần qua Provider) + DataModule (@Binds) + ChiTieuApplication; strings & CategoryNameResources ở core:ui (test đối chiếu tập seedKey với DefaultCategories); 6 Fake*Repository trong core:testing; test: data 13, ui 3, database 37; ./gradlew check --rerun-tasks xanh 100%. Đã xử lý đủ 3 mục Nên sửa sau rà soát lần 1 (ra-soat/S1-06-ra-soat-lan-1.md) |
-| S1-07 | DataStore | 1,5 | Chưa làm | | |
+| S1-07 | DataStore | 1,5 | Xong | 2026-12-05 | Bản mẫu cho iS1. ThemeMode + UserPreferences (monthStartDay 1..28) trong core:model (4 test); UserPreferencesDataSource + DataStoreUserPreferencesDataSource + DataStoreModule (ReplaceFileCorruptionHandler) trong core:datastore (5 test JVM, TemporaryFolder + Turbine); UserDataRepository bọc data source trong core:data, feature chỉ cần core:data; FakeUserDataRepository trong core:testing. Chốt: Dynamic Color mặc định tắt (khớp S0-07), theme mặc định SYSTEM. Nên sửa 1 do agent viết theo ngoại lệ. check + assembleDebug xanh. Rà soát 1 lần + rà lại |
 | S1-08 | Onboarding (FR-34) | 3 | Chưa làm | | |
 | S1-09 | Màn Ví (FR-23) | 2 | Chưa làm | | |
 | S1-10 | Màn Danh mục (FR-24) | 2 | Chưa làm | | |
@@ -184,6 +184,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | 2026-11-30 | S1-05 | Tạo `DefaultCategories.kt` định nghĩa 18 danh mục mặc định và ánh xạ `seedKey` sang `@StringRes` | Người dùng xác nhận ngoại lệ "ngoại lệ: viết DefaultCategories.kt cho Bước 2" |
 | 2026-12-03 | S1-06 | Sửa format xuống dòng `{ return ... }`, bỏ `launch` thừa trong `withContext` và sửa sắp xếp `observeCategoryTotals` cho các `OfflineFirst*Repository` | Người dùng xác nhận ngoại lệ "ngoại lệ: sửa format và dọn logic cho các OfflineFirstRepository ở Bước 3" |
 | 2026-12-03 | S1-06 | Viết 6 Fake Repository trong `core:testing` (Bước 4) và 6 unit test cho các Repository trong `core:data` (Bước 5) | Người dùng xác nhận ngoại lệ "ngoại lệ: làm bước 4 và bước 5" |
+| 2026-12-05 | S1-07 | Sửa Nên sửa 1: `UserDataRepository` + `OfflineFirstUserDataRepository` trong `core:data`, `@Binds` trong `DataModule`, `FakeUserDataRepository` thay `FakeUserPreferencesDataSource` trong `core:testing`, Gradle (`core:data` dùng `core:datastore`; bỏ ở `core:testing` và `app`) | Người dùng xác nhận ngoại lệ "ngoại lệ: sửa Nên sửa 1 của S1-07 (UserDataRepository, bản cài đặt, @Binds, fake trong core:testing, dọn Gradle)" |
 
 ## Nhật ký sprint
 
