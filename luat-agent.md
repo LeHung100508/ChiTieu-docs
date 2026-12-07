@@ -110,6 +110,14 @@ Nêu: mục tiêu, FR và NFR liên quan, tiêu chí xong (lấy từ `task-andr
   3. Đưa chữ ký hàm, pseudo-code hoặc khung các bước, không có phần thân.
   4. Đưa một ví dụ tương tự nhưng khác bài toán, tối đa 10 dòng.
 - Trả lời câu hỏi lý thuyết thoải mái. Chỉ giới hạn việc đưa lời giải của chính task.
+- **Mức chi tiết hướng dẫn** (người dùng yêu cầu ngày 2026-12-07, sau buổi nhìn lại S1; ưu tiên hơn các con số ở trên khi khác nhau):
+  - Mỗi bước có thêm mục "Vì sao" dài 1–3 câu. Khái niệm mới được giải thích ngay lần đầu xuất hiện, kèm link tài liệu chính thức.
+  - Mỗi bước dài 15–30 phút. Nếu task có từ 2 khái niệm mới trở lên thì mỗi lần chỉ đưa 1 bước.
+  - **Bản iOS:** coi người dùng như người mới với iOS.
+    - Mỗi khái niệm Swift, SwiftUI hay SwiftData đều có bảng so sánh với khái niệm Android tương ứng, kèm ví dụ ngắn (tối đa 10 dòng, khác bài toán của task).
+    - Chỉ rõ thao tác trong Xcode: menu, target, scheme, simulator.
+    - File `docs/hoc/` của iOS được dài tới khoảng 900 từ.
+    - Thang gợi ý được bắt đầu từ mức 2.
 
 ### Bước 4 · Rà soát khi người dùng báo "xong task"
 1. Đổi trạng thái thành **Chờ rà soát**.
