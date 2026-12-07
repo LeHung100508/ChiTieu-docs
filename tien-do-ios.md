@@ -1,7 +1,7 @@
 # Tiến độ ChiTieu iOS
 
 - **Repo GitHub:** https://github.com/LeHung100508/ChiTieu-ios.git
-- **Task hiện tại:** iS1 (lượt hiện tại từ 2026-12-07; task iS1 chưa chia trong `task-ios.html`)
+- **Task hiện tại:** iS1-01 Domain model (Đang làm). iS1 đã chia 13 task ngày 2026-12-07
 - **Lượt hiện tại:** iOS iS1 (Android S1 đóng 2026-12-07; lượt sau: Android S2). Ngày 2026-11-12 người dùng đổi thứ tự luân phiên thành iSn ngay sau Sn, để giữ nhịp iOS sau iL. iS0 đóng ngày 2026-11-21, đạt Cổng 1. iL đóng ngày 2026-11-12. S0 đóng ngày 2026-11-01, S0-15 dời sang trước S5. Thứ tự luân phiên xem mục 13.3 của `docs/luat-agent.md`
 - **Cập nhật lần cuối:** 2026-12-07
 
@@ -42,11 +42,25 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | iS0-10 | Parser: thời gian (FR-03) | 1,5 | Xong | 2026-11-20 | Giải thuật do agent viết theo mục 2. `DateParser` inject `now` và `Calendar`; buổi so có dấu; chống ngày tương lai, ngày sai trả rỗng; lan ngữ cảnh và ghép buổi vào ngày được lan; 200/200 câu mẫu, 14 câu ngoài mẫu, nửa đêm, đầu tháng, năm mới; người dùng nối vào `TransactionParser`, kiểm chặt `datetime` và trả lời đạt 5 câu |
 | iS0-11 | Parser: danh mục và tách khoản (FR-04, FR-07) | 2 | Xong | 2026-11-21 | Giải thuật do agent viết theo mục 2: `ClauseSplitter`, `CategoryDictionary` (cụm dài thắng, từ đơn ngắn phải có dấu), `WalletMatcher` (bí danh dài thắng), `ClauseAnalyzer` (loại, danh mục, ví, ghi chú cắt từ `raw`), `ParserConfiguration`; 200/200 câu mẫu đủ 6 trường. Người dùng: từ điển vào bundle app dạng tham chiếu, `ChiTieuApp` nạp và ghi lỗi bằng `Logger`, `TransactionParser(configuration:)`, kiểm chặt các trường trong test; trả lời đạt 5 câu |
 | iS0-12 | Đo hiệu năng parser (NFR-02) | 1 | Xong | 2026-11-21 | Đo trên Mac, 200 câu mẫu. `ContinuousClock` từng câu: Debug mean ≈ 2,1 ms, p95 2,4 ms, max ≈ 3,0 ms; Release mean 1,9 ms, max 2,3 ms. XCTest `measure` (`XCTClockMetric`): 0,412 s/200 câu ≈ 2,06 ms/câu. Đạt ≤ 50 ms. CI chỉ chặn p95; max có thể vượt trên runner dùng chung. Ghi chú cho iS4: Release chỉ nhanh hơn Debug khoảng 10%, chi phí cố định ở `WalletMatcher` (tách token bí danh mỗi lần gọi) và `DateParser.parse` chạy 2 lần; đo lại trên thiết bị thật |
-| iS0-13 | Đối chiếu với Android | 1 | Xong | 2026-11-21 | Đối chiếu 200 câu mẫu và các ca biên tại `docs/shared/parser/doi-chieu-ios-android.md`: iOS 200/200 câu đạt cả 6 trường; Android 192/200 câu (hoãn 8 câu TRANSFER tc_117-tc_124 sang S2-08 theo nợ kỹ thuật). Mọi chênh lệch đều có lý do được ghi nhận. Đã sửa lỗi mất dấu gạch chéo trong ghi chú. Đạt Cổng 1 (CI xanh, số tiền 100%, Preview sáng/tối đạt) |
+| iS0-13 | Đối chiếu với Android | 1 | Xong | 2026-11-21 | Đối chiếu 200 câu mẫu và các ca biên tại `docs/shared/parser/doi-chieu-ios-android.md`: iOS 200/200 câu đạt cả 6 trường; Android 192/200 câu (hoãn 8 câu TRANSFER tc_117-tc_124 sang S2-08 theo nợ kỹ thuật). Mọi chênh lệch đều có lý do được ghi nhận. Đã sửa lỗi mất dấu gạch chéo trong ghi chú. Đạt Cổng 1 (CI xanh, số tiền 100%, Preview sáng/tối đạt). Code merge vào `main` ngày 2026-12-07 (PR #12) |
 
 ## iS1 Tuần 9–10, sau Android S1 · Dữ liệu, ví, danh mục, onboarding
 
-*(Chưa chia task chi tiết)*
+| Task | Việc | Giờ | Trạng thái | Ngày xong | Ghi chú |
+| --- | --- | --- | --- | --- | --- |
+| iS1-01 | Domain model | 1 | Đang làm |  |  |
+| iS1-02 | SwiftData schema | 3 | Chưa làm |  |  |
+| iS1-03 | Truy vấn | 2 | Chưa làm |  |  |
+| iS1-04 | Test dữ liệu và khung migration | 2 | Chưa làm |  |  |
+| iS1-05 | String Catalog | 1 | Chưa làm |  | Trả nợ chuỗi hard-code của iS0-06 |
+| iS1-06 | Danh mục mặc định | 1,5 | Chưa làm |  |  |
+| iS1-07 | Repository và DI | 2 | Chưa làm |  |  |
+| iS1-08 | Cấu hình (FR-35) | 1,5 | Chưa làm |  |  |
+| iS1-09 | Onboarding (FR-34) | 3 | Chưa làm |  |  |
+| iS1-10 | Màn Ví (FR-23) | 2 | Chưa làm |  |  |
+| iS1-11 | Màn Danh mục (FR-24) | 2 | Chưa làm |  |  |
+| iS1-12 | Cài đặt cơ bản (FR-35) | 2 | Chưa làm |  |  |
+| iS1-13 | Test view model và chạy máy thật | 1,5 | Chưa làm |  |  |
 
 ## iS2 Tuần 13–14, sau Android S2 · Nhập bằng câu từ đầu đến cuối
 
@@ -80,7 +94,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 
 | Ngày | Task | Mục hoãn | Xử lý trước task |
 | --- | --- | --- | --- |
-| 2026-11-19 | iS0-06 | Chuỗi hard-code trong các component DesignSystem ("Âm ...", "trên ...", "ngân sách") | iS1, task String Catalog (iS1 chưa chia task) |
+| 2026-11-19 | iS0-06 | Chuỗi hard-code trong các component DesignSystem ("Âm ...", "trên ...", "ngân sách") | iS1-05 |
 | 2026-11-20 | iS0-07 | Khung test 200 câu mới so số lượng giao dịch: cần so từng trường, tính tỉ lệ đúng, đưa câu đã đúng ra khỏi `withKnownIssue` để chặn hồi quy | iS0-09 (đã xử lý 2026-11-20 cho số tiền; các trường khác theo task của chúng) |
 
 ## Ngoại lệ (agent viết hộ)
