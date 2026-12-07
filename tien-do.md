@@ -1,7 +1,7 @@
 # Tiến độ ChiTieu Android
 
 - **Repo GitHub:** https://github.com/LeHung100508/ChiTieu.git
-- **Task hiện tại:** S1-09 (lượt Android S1)
+- **Task hiện tại:** S1-10 (lượt Android S1)
 - **Lượt hiện tại:** Android S1 (iOS iS0 đóng 2026-11-21, đạt Cổng 1; lượt sau: iOS iS1). Ngày 2026-11-12 người dùng đổi thứ tự luân phiên thành iSn ngay sau Sn, để giữ nhịp iOS sau iL. iL đóng ngày 2026-11-12. S0 đóng ngày 2026-11-01, S0-15 dời sang trước S5. Thứ tự luân phiên xem mục 13.3 của `docs/luat-agent.md`
 - **Cập nhật lần cuối:** 2026-12-07
 
@@ -41,7 +41,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | S1-06 | Repository và Hilt | 2 | Xong | 2026-12-04 | Bản mẫu cho iS1. 6 Repository + OfflineFirst*Repository (hàm thuần rollUpCategoryTotals cộng dồn danh mục con vào cha dùng chung với FakeTransactionStatsRepository, minHits = 2 ở KeywordRuleRepository, chặn xóa danh mục còn giao dịch/con ở CategoryRepository, upsertWallet luôn trả id ví); DispatchersModule + DatabaseModule (seed onCreate 1 lần qua Provider) + DataModule (@Binds) + ChiTieuApplication; strings & CategoryNameResources ở core:ui (test đối chiếu tập seedKey với DefaultCategories); 6 Fake*Repository trong core:testing; test: data 13, ui 3, database 37; ./gradlew check --rerun-tasks xanh 100%. Đã xử lý đủ 3 mục Nên sửa sau rà soát lần 1 (ra-soat/S1-06-ra-soat-lan-1.md) |
 | S1-07 | DataStore | 1,5 | Xong | 2026-12-05 | Bản mẫu cho iS1. ThemeMode + UserPreferences (monthStartDay 1..28) trong core:model (4 test); UserPreferencesDataSource + DataStoreUserPreferencesDataSource + DataStoreModule (ReplaceFileCorruptionHandler) trong core:datastore (5 test JVM, TemporaryFolder + Turbine); UserDataRepository bọc data source trong core:data, feature chỉ cần core:data; FakeUserDataRepository trong core:testing. Chốt: Dynamic Color mặc định tắt (khớp S0-07), theme mặc định SYSTEM. Nên sửa 1 do agent viết theo ngoại lệ. check + assembleDebug xanh. Rà soát 1 lần + rà lại |
 | S1-08 | Onboarding (FR-34) | 3 | Xong | 2026-12-06 | Bản mẫu cho iS1. TimeModule (`@Provides @Singleton Clock`); OnboardingViewModel với enum OnboardingStep: tạo ví, đặt ví mặc định, đặt cờ onboarding; Bỏ qua cũng tạo ví "Tiền mặt" số dư 0 (luôn có ví mặc định); thử lại sau lỗi dùng lại ví đã tạo; nháp câu mẫu parse trên dispatcher Default, không lưu DB. OnboardingRoute/Screen/Steps (Compose UDF, Preview sáng/tối); MainViewModel + MainActivity chọn onboarding hoặc màn chính, áp themeMode và useDynamicColor. 8 test. Tiêu chí "ghi giao dịch đầu tiên trong 60 giây" đo ở cuối S2. Rà soát 2 lần; phần sửa sau lần 2 do agent viết theo ngoại lệ |
-| S1-09 | Màn Ví (FR-23) | 2 | Cần sửa | | Rà soát lần 2 (ra-soat/S1-09-ra-soat-lan-2.md): 2 Bắt buộc sửa (số dư âm hiện thành dương; lưu trữ được ví hoạt động cuối cùng), 3 Nên sửa. Lần 1 do phiên khác ghi Xong khi chưa có commit `[S1-09]`. Hiện có: `WalletsViewModel` (`combine` Room + DataStore + state cục bộ), `WalletScreen`, `WalletEditorSheet`, 6 test; check + assembleDebug xanh. Ngoại lệ tạo `strings.xml` (Bước 1.2) |
+| S1-09 | Màn Ví (FR-23) | 2 | Xong | 2026-12-07 | Bản mẫu cho iS1. `WalletsViewModel` (`combine` Room + DataStore + state cục bộ, `WalletsAction`): thêm và sửa ví giữ `id`/`isArchived`; bí danh không trùng trong ví và giữa các ví (so cả tên ví khác); luôn giữ ít nhất một ví hoạt động; lưu trữ ví mặc định thì chuyển mặc định; khôi phục khi mặc định đang null. `WalletScreen` (số dư âm có dấu trừ, huy hiệu Mặc định chỉ hiển thị) + `WalletEditorSheet` + `WalletAppearance`, Preview sáng/tối. 9 test. Rà soát 2 lần; phần sửa sau lần 2 do agent viết theo ngoại lệ. Để ngỏ: quy tắc ví mặc định vào `core:data` (S1-11), cách lấy icon (S1-10) |
 | S1-10 | Màn Danh mục (FR-24) | 2 | Chưa làm | | |
 | S1-11 | Cài đặt cơ bản (FR-35) | 2 | Chưa làm | | |
 | S1-12 | Test ViewModel | 1 | Chưa làm | | |
@@ -188,6 +188,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | 2026-12-05 | S1-08 | Tạo 2 file resource chuỗi song ngữ `feature:onboarding` (`values/strings.xml`, `values-en/strings.xml`) cho Bước 1.3 | Người dùng xác nhận ngoại lệ "ngoại lệ: tạo strings.xml cho feature:onboarding (Bước 1.3)" |
 | 2026-12-06 | S1-08 | Sửa Bắt buộc 1 và Nên sửa 1–4 sau rà soát lần 2: Bỏ qua tạo ví mặc định; parse trên dispatcher Default và hủy lần parse cũ; thử lại dùng lại ví đã tạo; enum `OnboardingStep`; dọn comment, chuỗi không dùng, import và Gradle; cập nhật `OnboardingViewModelTest` (8 test) | Người dùng xác nhận ngoại lệ "ngoại lệ: sửa toàn bộ Bắt buộc 1 và Nên sửa 1–4 của S1-08" |
 | 2026-12-06 | S1-09 | Tạo 2 file resource chuỗi song ngữ `feature:settings` (`values/strings.xml`, `values-en/strings.xml`) cho Bước 1.2 | Người dùng xác nhận ngoại lệ "ngoại lệ: tạo strings.xml cho feature:settings (Bước 1.2)" |
+| 2026-12-07 | S1-09 | Sửa Bắt buộc 1–2 và Nên sửa 1–3 sau rà soát lần 2: dấu trừ cho số dư âm; luôn giữ ít nhất một ví hoạt động (UI và ViewModel); chặn bí danh trùng giữa các ví; huy hiệu Mặc định chỉ hiển thị; dọn chuỗi, import, Gradle; cập nhật `WalletsViewModelTest` | Người dùng xác nhận ngoại lệ "ngoại lệ: sửa toàn bộ Bắt buộc 1–2 và Nên sửa 1–3 của S1-09" |
 
 ## Nhật ký sprint
 
