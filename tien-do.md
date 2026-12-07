@@ -1,7 +1,7 @@
 # Tiến độ ChiTieu Android
 
 - **Repo GitHub:** https://github.com/LeHung100508/ChiTieu.git
-- **Task hiện tại:** S1-10 (lượt Android S1)
+- **Task hiện tại:** S1-11 (lượt Android S1)
 - **Lượt hiện tại:** Android S1 (iOS iS0 đóng 2026-11-21, đạt Cổng 1; lượt sau: iOS iS1). Ngày 2026-11-12 người dùng đổi thứ tự luân phiên thành iSn ngay sau Sn, để giữ nhịp iOS sau iL. iL đóng ngày 2026-11-12. S0 đóng ngày 2026-11-01, S0-15 dời sang trước S5. Thứ tự luân phiên xem mục 13.3 của `docs/luat-agent.md`
 - **Cập nhật lần cuối:** 2026-12-07
 
@@ -42,7 +42,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | S1-07 | DataStore | 1,5 | Xong | 2026-12-05 | Bản mẫu cho iS1. ThemeMode + UserPreferences (monthStartDay 1..28) trong core:model (4 test); UserPreferencesDataSource + DataStoreUserPreferencesDataSource + DataStoreModule (ReplaceFileCorruptionHandler) trong core:datastore (5 test JVM, TemporaryFolder + Turbine); UserDataRepository bọc data source trong core:data, feature chỉ cần core:data; FakeUserDataRepository trong core:testing. Chốt: Dynamic Color mặc định tắt (khớp S0-07), theme mặc định SYSTEM. Nên sửa 1 do agent viết theo ngoại lệ. check + assembleDebug xanh. Rà soát 1 lần + rà lại |
 | S1-08 | Onboarding (FR-34) | 3 | Xong | 2026-12-06 | Bản mẫu cho iS1. TimeModule (`@Provides @Singleton Clock`); OnboardingViewModel với enum OnboardingStep: tạo ví, đặt ví mặc định, đặt cờ onboarding; Bỏ qua cũng tạo ví "Tiền mặt" số dư 0 (luôn có ví mặc định); thử lại sau lỗi dùng lại ví đã tạo; nháp câu mẫu parse trên dispatcher Default, không lưu DB. OnboardingRoute/Screen/Steps (Compose UDF, Preview sáng/tối); MainViewModel + MainActivity chọn onboarding hoặc màn chính, áp themeMode và useDynamicColor. 8 test. Tiêu chí "ghi giao dịch đầu tiên trong 60 giây" đo ở cuối S2. Rà soát 2 lần; phần sửa sau lần 2 do agent viết theo ngoại lệ |
 | S1-09 | Màn Ví (FR-23) | 2 | Xong | 2026-12-07 | Bản mẫu cho iS1. `WalletsViewModel` (`combine` Room + DataStore + state cục bộ, `WalletsAction`): thêm và sửa ví giữ `id`/`isArchived`; bí danh không trùng trong ví và giữa các ví (so cả tên ví khác); luôn giữ ít nhất một ví hoạt động; lưu trữ ví mặc định thì chuyển mặc định; khôi phục khi mặc định đang null. `WalletScreen` (số dư âm có dấu trừ, huy hiệu Mặc định chỉ hiển thị) + `WalletEditorSheet` + `WalletAppearance`, Preview sáng/tối. 9 test. Rà soát 2 lần; phần sửa sau lần 2 do agent viết theo ngoại lệ. Để ngỏ: quy tắc ví mặc định vào `core:data` (S1-11), cách lấy icon (S1-10) |
-| S1-10 | Màn Danh mục (FR-24) | 2 | Chưa làm | | |
+| S1-10 | Màn Danh mục (FR-24) | 2 | Xong | 2026-12-07 | Bản mẫu cho iS1. `CategoriesViewModel` (`combine` cây danh mục + state cục bộ, `CategoriesAction`): tab Chi/Thu; thêm/sửa tên, icon, màu, cha; giữ `seedKey` khi không đổi tên; con 1 cấp; khóa đổi loại với danh mục đã có hoặc có con; ẩn/hiện; xóa có hộp thoại xác nhận, repository chặn khi còn giao dịch hoặc con; ô "Màu gốc" cho màu seed ngoài bảng. `material-icons-extended` qua catalog (api trong `core:designsystem`). 6 test. Rà soát 1 lần + rà lại. Để ngỏ: ánh xạ icon vào `core:ui` (S2-04), hành vi ẩn danh mục cha |
 | S1-11 | Cài đặt cơ bản (FR-35) | 2 | Chưa làm | | |
 | S1-12 | Test ViewModel | 1 | Chưa làm | | |
 
@@ -189,6 +189,8 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | 2026-12-06 | S1-08 | Sửa Bắt buộc 1 và Nên sửa 1–4 sau rà soát lần 2: Bỏ qua tạo ví mặc định; parse trên dispatcher Default và hủy lần parse cũ; thử lại dùng lại ví đã tạo; enum `OnboardingStep`; dọn comment, chuỗi không dùng, import và Gradle; cập nhật `OnboardingViewModelTest` (8 test) | Người dùng xác nhận ngoại lệ "ngoại lệ: sửa toàn bộ Bắt buộc 1 và Nên sửa 1–4 của S1-08" |
 | 2026-12-06 | S1-09 | Tạo 2 file resource chuỗi song ngữ `feature:settings` (`values/strings.xml`, `values-en/strings.xml`) cho Bước 1.2 | Người dùng xác nhận ngoại lệ "ngoại lệ: tạo strings.xml cho feature:settings (Bước 1.2)" |
 | 2026-12-07 | S1-09 | Sửa Bắt buộc 1–2 và Nên sửa 1–3 sau rà soát lần 2: dấu trừ cho số dư âm; luôn giữ ít nhất một ví hoạt động (UI và ViewModel); chặn bí danh trùng giữa các ví; huy hiệu Mặc định chỉ hiển thị; dọn chuỗi, import, Gradle; cập nhật `WalletsViewModelTest` | Người dùng xác nhận ngoại lệ "ngoại lệ: sửa toàn bộ Bắt buộc 1–2 và Nên sửa 1–3 của S1-09" |
+| 2026-12-07 | S1-10 | Thêm chuỗi song ngữ `categories_*` trong `feature:settings` (`values/strings.xml`, `values-en/strings.xml`) cho Bước 1.2 và phần bổ sung sau rà soát (khóa loại khi sửa, dialog xác nhận xóa, đóng thông báo, màu gốc) | Người dùng xác nhận ngoại lệ "ngoại lệ: thêm strings.xml cho màn Danh mục S1-10 (Bước 1.2)" và "ngoại lệ: thêm strings.xml bổ sung cho S1-10" |
+| 2026-12-07 | S1-10 | Sửa Bắt buộc 1–2 và Nên sửa 1–3 sau rà soát: khóa đổi loại khi sửa danh mục đã có (`isTypeLocked`); thêm `AlertDialog` xác nhận xóa theo UDF (`RequestDelete`/`ConfirmDelete`/`DismissDeleteDialog`); bỏ `latestNodes` khỏi `combine`; thêm `contentDescription` nút đóng thông báo lỗi; giữ ô Màu gốc (`initialColor`) khi sửa danh mục seed; bỏ import thừa và cập nhật `CategoriesViewModelTest` | Người dùng xác nhận ngoại lệ "ngoại lệ: sửa toàn bộ Bắt buộc 1–2 và Nên sửa 1–3 của S1-10" |
 
 ## Nhật ký sprint
 
