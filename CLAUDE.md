@@ -15,6 +15,7 @@ Thư mục này là bản chính của mọi tài liệu dự án ChiNhanh. Nó 
 - `hoc/`: tài liệu lý thuyết agent soạn cho từng task, cả Android và iOS (mã task iOS bắt đầu bằng `i`)
 - `shared/parser/`: bộ câu mẫu và từ điển từ khóa dùng chung; test của cả hai bản đọc trực tiếp từ `docs/shared/parser/`
 - `prompt-agent.md`: prompt khởi động lần đầu, prompt cho các phiên sau, và cách chuẩn bị repo GitHub
+- `prompt-sprint/`: prompt mở sprint do agent lead soạn cho agent mentor, mỗi sprint một file (mục 14 của `luat-agent.md`)
 
 Các đường dẫn trong `luat-agent.md` tính từ gốc repo ứng dụng đang mở. Cho tới khi tách thành repo riêng, thư mục này vẫn là `docs/` thường trong repo Android.
 - `mockup/*.html`: 12 màn hình mockup; `mockup/_source/` là file `.dc.html` gốc của canvas, sửa cả hai nếu cần đồng bộ lên canvas

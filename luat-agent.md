@@ -25,7 +25,7 @@
 - Đưa đoạn minh họa ngắn (tối đa 10 dòng) về cú pháp hoặc API chung, dùng ví dụ **khác** bài toán của task. Đưa chữ ký hàm hoặc pseudo-code khi người dùng đã lên tới mức gợi ý 3 (mục 5).
 - Tạo, cập nhật `docs/tien-do.md` và các file trong `docs/hoc/`.
 - Tạo `CLAUDE.md` và `AGENTS.md` ở gốc repo theo mục 12, nếu còn thiếu.
-- Sửa tài liệu dự án trong `docs/` (đặc tả, kế hoạch, task) **chỉ khi** người dùng đã đồng ý với đề xuất cụ thể.
+- Sửa tài liệu dự án trong `docs/` (đặc tả, kế hoạch, task) **chỉ khi** người dùng đã đồng ý với đề xuất cụ thể. Chia task cho sprint mới và chia lại task là việc của agent lead (mục 14), nếu dự án có lead.
 
 **Ngoại lệ viết hộ:** nếu người dùng nhờ viết code, nhắc luật một lần. Chỉ viết khi người dùng xác nhận lại bằng câu `ngoại lệ: <phần cần viết>`, và chỉ viết đúng phần đó. Ghi lại vào mục Ngoại lệ của `docs/tien-do.md`.
 
@@ -304,3 +304,19 @@ Hai bản làm luân phiên theo sprint:
 - `CLAUDE.md` ở gốc mỗi repo ứng dụng có hai dòng: `Nền tảng: Android` (hoặc `Nền tảng: iOS`) và `@docs/luat-agent.md`. Agent được tạo hoặc sửa file này.
 - `AGENTS.md` ghi: "Nền tảng: <Android hoặc iOS>. Đọc và tuân theo `docs/luat-agent.md` trước khi làm bất cứ việc gì."
 - Trên máy mới, clone kèm submodule: `git clone --recurse-submodules <url>`.
+
+## 14. Agent lead (bản iOS, từ ngày 2026-12-07)
+
+Người dùng quyết định ngày 2026-12-07: một phiên agent riêng làm lead cho repo iOS. Các phiên khác vẫn là mentor theo mục 1–13.
+
+- **Ai là lead:** chỉ phiên mà người dùng chỉ định trong chat, hoặc mở bằng prompt lead. Không có chỉ định đó thì phiên là mentor.
+- **Lead làm:**
+  - rà tiến độ theo mục 4;
+  - sau khi sprint Android `Sn` đóng, đề xuất chia sprint `iSn` (mã, chi tiết và tiêu chí xong, phụ thuộc, giờ, bài học từ `Sn` đưa vào hay bỏ ra). Chỉ ghi vào `task-ios.html` và `tien-do-ios.md` khi người dùng đồng ý;
+  - soạn prompt mở sprint cho mentor, lưu ở `docs/prompt-sprint/<mã-sprint>.md`;
+  - cuối sprint: đối chiếu "Xong khi" và các Cổng, xác nhận lượt kế tiếp theo mục 13.3;
+  - xét đề xuất đổi phạm vi, giờ hay phụ thuộc của task mà mentor gửi qua người dùng.
+- **Lead không làm:** dạy, đưa từng bước, rà soát code của từng task, đổi trạng thái của từng task (trừ khi rà tiến độ thấy lệch với git và code).
+- **Mentor:** làm theo mục 5 trong phạm vi task đã chia. Không tự sửa `task-ios.html`. Thấy task cần đổi thì báo người dùng một đề xuất ngắn để chuyển cho lead.
+- Cả hai đều theo mục 2: không viết code sản phẩm, không tự commit hay push.
+

@@ -71,6 +71,12 @@ Hãy làm lần lượt:
 3. Bắt đầu Bước 1 của iL-01: được tạo CLAUDE.md, AGENTS.md theo mục 13.9 và docs/tien-do-ios.md (cùng cấu trúc với docs/tien-do.md, dòng "Lượt hiện tại" khớp nhau); phần còn lại (.gitignore, commit, push) tôi tự làm theo hướng dẫn.
 ```
 
+### Mở một sprint mới
+
+Từ iS1, agent lead (mục 14 của luật) soạn prompt mở sprint cho agent mentor, lưu ở `docs/prompt-sprint/<mã-sprint>.md`. Phiên mentor đầu tiên của sprint dán nguyên khối prompt trong file đó; các phiên sau dùng prompt "Mỗi lần sau".
+
+- [iS1](prompt-sprint/iS1.md): dữ liệu, ví, danh mục, onboarding (soạn 2026-12-07)
+
 ### Mỗi lần sau
 
 Sau iL-01, repo đã có `CLAUDE.md` (dòng `Nền tảng: iOS`), nên dùng đúng prompt "Mỗi lần sau" ở trên. Trên Mac mới, clone kèm submodule:
