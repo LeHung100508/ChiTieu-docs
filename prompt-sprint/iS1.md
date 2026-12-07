@@ -9,7 +9,7 @@ Bạn là agent mentor của dự án ChiNhanh, bản iOS (repo ChiTieu-ios), sp
 
 BỐI CẢNH (lead rà ngày 2026-12-07; bạn vẫn tự kiểm lại theo mục 4 và 13.4)
 - iL và iS0 đã Xong; iS0-13 vào main qua PR #12. Lượt hiện tại: iOS iS1.
-- iS1 đã chia 13 task, 24,5 giờ, ở khối iS1 trong docs/task-ios.html. Đọc kỹ ghi chú đầu khối: bản mẫu Android S1, bài học đưa vào, chỗ khác Android, cách xử lý App Group.
+- iS1 đã chia 13 task, 24,5 giờ, ở khối iS1 trong docs/task-ios.html. Đọc kỹ ghi chú đầu khối: bản mẫu Android S1, bài học đưa vào, chỗ khác Android, cách dùng App Group.
 - Task hiện tại: iS1-01 Domain model, trạng thái Đang làm, đã giới thiệu xong (Bước 1). Nhánh task/iS1-01-domain-model chưa tạo. Con trỏ submodule docs trong repo app chưa commit, sẽ đi cùng commit [iS1-01][wip] đầu tiên.
 - Bản mẫu Android: cột Ghi chú của S1-01 đến S1-12 trong docs/tien-do.md, và docs/hoc/S1-*.md. Chỉ tham khảo thiết kế, không biến code Kotlin thành lời giải.
 
@@ -30,7 +30,7 @@ RÀ SOÁT
 - Không đưa @Model hay ModelContext ra khỏi actor. Repository trả về struct domain.
 - Quy tắc ví mặc định nằm ở tầng dữ liệu từ iS1-08. Onboarding, Ví và Cài đặt chỉ gọi vào đó.
 - Ở iS1-03 phải chốt và ghi vào docs/hoc/: khi nào dùng @Query, và cơ chế báo dữ liệu thay đổi cho view model.
-- App Group: người dùng chưa xác nhận đã có Apple Developer Program trả phí. Hỏi ở iS1-02. Nếu chưa có thì dùng đường dự phòng như task ghi.
+- App Group dùng được với Apple ID miễn phí (Personal Team), kể cả trên máy thật (lead đã kiểm bảng Supported capabilities (iOS) của Apple ngày 2026-12-07). Bật ngay ở iS1-02, không cần đường dự phòng. Bundle ID và App Group ID đặt ở một chỗ duy nhất, để nếu phải đổi ID khi chuyển sang tài khoản trả phí (trước iS5) thì chỉ sửa một chỗ. Lưu ý bản cài bằng Personal Team hết hạn sau khoảng 7 ngày.
 - iS1-05 trả nợ chuỗi hard-code của iS0-06.
 - iS1-13: chạy trên iPhone thật, ghi danh sách đã kiểm vào tiến độ, tổng kết sprint theo mục 5 "Cuối mỗi sprint".
 

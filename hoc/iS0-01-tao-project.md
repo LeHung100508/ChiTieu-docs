@@ -7,7 +7,7 @@ Khởi tạo project Xcode 27 chính thức cho app ChiTieu nằm độc lập �
 - **Project sản phẩm và cấu trúc repo**: App nằm ở thư mục gốc repo (ví dụ `ChiTieu/` và `ChiTieu.xcodeproj`), tách rời hoàn toàn khỏi sandbox `luyen-tap/`.
 - **Synchronized Groups (Thư mục đồng bộ)**: Tính năng của Xcode giúp đồng bộ trực tiếp project navigator với hệ thống file thực tế trên đĩa. Thay vì ghi nhận từng file với ID riêng trong `.pbxproj` gây xung đột merge git triền miên, Xcode quản lý theo thư mục tương tự như Android Studio với Gradle.
 - **Swift 6 Mode & Default Actor Isolation**: Bật Swift 6 language mode và đặt `Default Actor Isolation` thành `MainActor` (`SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`). Mọi type/func trong target app mặc định cô lập an toàn trên MainActor trừ khi được đánh dấu `nonisolated`.
-- **Bundle ID & App Group ID**: Chốt Bundle ID (ví dụ `hung.lct.chitieu` hoặc `com.hungle.ChiTieu`) và App Group ID (`group.hung.lct.chitieu`). Chưa bật capability App Group trong Signing & Capabilities vì cần tài khoản Apple Developer Program trả phí, nhưng ID cần chốt trước để thiết kế schema và container ở iS1.
+- **Bundle ID & App Group ID**: Chốt Bundle ID (ví dụ `hung.lct.chitieu` hoặc `com.hungle.ChiTieu`) và App Group ID (`group.hung.lct.chitieu`). Chưa bật capability App Group ở task này (bật ở iS1-02), nhưng ID cần chốt trước để thiết kế schema và container ở iS1. *Đính chính 2026-12-07: App Group dùng được với Apple ID miễn phí (Personal Team), theo bảng [Supported capabilities (iOS)](https://developer.apple.com/help/account/reference/supported-capabilities-ios).*
 - **Shared Scheme**: Scheme mặc định được Xcode lưu trong `xcuserdata/` (bị `.gitignore` bỏ qua). Phải chuyển sang **Shared Scheme** để lưu vào thư mục `xcshareddata/xcschemes/` và commit lên git, giúp CI và máy khác build được.
 - **Ôn lại từ Cổng 0**:
   - *Điều kiện để `struct` là `Sendable`*: Tất cả các stored property của struct phải có kiểu đạt `Sendable`. Nếu struct là public, nó không tự suy luận `Sendable` mà phải khai báo tường minh `: Sendable`.
@@ -41,7 +41,7 @@ xcodebuild -project ChiTieu.xcodeproj \
 ## Lỗi hay gặp
 - **Quên đánh dấu Shared Scheme**: Scheme vẫn nằm ở User data riêng của máy bạn. Khi đẩy lên GitHub hoặc kéo sang máy khác, `xcodebuild` báo không tìm thấy scheme. Cách tránh: vào `Product` › `Scheme` › `Manage Schemes...`, tích chọn ô `Shared` cho scheme `ChiTieu`.
 - **Tạo group truyền thống thay vì Synchronized Group**: Khi thêm/xóa file, file `.pbxproj` liên tục sinh diff lớn và xung đột merge git. Cách tránh: khi tạo group, chọn Synchronized Root Group trỏ vào thư mục nguồn trên đĩa.
-- **Bật App Group capability quá sớm**: Bật capability App Group khi chỉ có Personal Team (Apple ID miễn phí) sẽ gây lỗi Signing (yêu cầu paid Apple Developer account). Cách tránh: chỉ ghi nhận App Group ID vào tài liệu/tiến độ, chưa thêm entitlement vào target.
+- **Chọn ID tùy tiện**: Bundle ID và App Group ID đăng ký dưới Personal Team có thể không dùng lại được sau khi chuyển sang tài khoản trả phí. Cách tránh: chốt ID một lần và đặt ở một chỗ duy nhất để dễ đổi. *(Đính chính 2026-12-07: bản cũ ghi Personal Team không bật được App Group là sai.)*
 - **Đặt Deployment Target cao hơn 26.0**: Vô tình để target theo phiên bản mới nhất của simulator dẫn tới không đúng yêu cầu dự án. Cách tránh: luôn kiểm tra Deployment Target đặt đúng `iOS 26.0`.
 
 ## Đọc thêm
