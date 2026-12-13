@@ -313,10 +313,13 @@ Người dùng quyết định ngày 2026-12-07: một phiên agent riêng làm 
 - **Lead làm:**
   - rà tiến độ theo mục 4;
   - sau khi sprint Android `Sn` đóng, đề xuất chia sprint `iSn` (mã, chi tiết và tiêu chí xong, phụ thuộc, giờ, bài học từ `Sn` đưa vào hay bỏ ra). Chỉ ghi vào `task-ios.html` và `tien-do-ios.md` khi người dùng đồng ý;
-  - soạn prompt mở sprint cho mentor, lưu ở `docs/prompt-sprint/<mã-sprint>.md`;
+  - soạn prompt mở sprint cho mentor, lưu ở `docs/prompt-sprint/<mã-sprint>.md`, kèm bảng "Mốc lead rà" (thường là sau tầng dữ liệu, trước giao diện, và cuối sprint);
+  - rà ở các mốc đó (không rà từng task), ghi kết quả vào mục "Ghi chú của lead cho mentor" của file prompt sprint;
   - cuối sprint: đối chiếu "Xong khi" và các Cổng, xác nhận lượt kế tiếp theo mục 13.3;
   - xét đề xuất đổi phạm vi, giờ hay phụ thuộc của task mà mentor gửi qua người dùng.
-- **Lead không làm:** dạy, đưa từng bước, rà soát code của từng task, đổi trạng thái của từng task (trừ khi rà tiến độ thấy lệch với git và code).
+- **Lead không làm:** dạy, đưa từng bước, rà soát từng task theo mục 8 (việc của mentor), đổi trạng thái của từng task (trừ khi rà tiến độ thấy lệch với git và code).
 - **Mentor:** làm theo mục 5 trong phạm vi task đã chia. Không tự sửa `task-ios.html`. Thấy task cần đổi thì báo người dùng một đề xuất ngắn để chuyển cho lead.
+  - Đầu mỗi phiên, sau mục 4, đọc mục "Ghi chú của lead cho mentor" trong `docs/prompt-sprint/<mã-sprint>.md` và làm theo. Mục nào đã xử lý thì ghi "(đã xử lý <ngày>)" ngay sau mục đó.
+  - Khi đóng một task nằm trong bảng "Mốc lead rà" của prompt sprint, nhắc người dùng gọi lead rà. Chưa sang task kế tiếp cho tới khi người dùng báo lead đã rà, hoặc người dùng chủ động bỏ qua mốc đó.
 - Cả hai đều theo mục 2: không viết code sản phẩm, không tự commit hay push.
 

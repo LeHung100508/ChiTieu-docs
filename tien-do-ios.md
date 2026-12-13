@@ -1,9 +1,9 @@
 # Tiến độ ChiTieu iOS
 
 - **Repo GitHub:** https://github.com/LeHung100508/ChiTieu-ios.git
-- **Task hiện tại:** iS1-02 SwiftData schema (Chưa làm). iS1 đã chia 13 task ngày 2026-12-07
+- **Task hiện tại:** iS1-03 Truy vấn (Chưa làm). iS1 đã chia 13 task ngày 2026-12-07
 - **Lượt hiện tại:** iOS iS1 (Android S1 đóng 2026-12-07; lượt sau: Android S2). Ngày 2026-11-12 người dùng đổi thứ tự luân phiên thành iSn ngay sau Sn, để giữ nhịp iOS sau iL. iS0 đóng ngày 2026-11-21, đạt Cổng 1. iL đóng ngày 2026-11-12. S0 đóng ngày 2026-11-01, S0-15 dời sang trước S5. Thứ tự luân phiên xem mục 13.3 của `docs/luat-agent.md`
-- **Cập nhật lần cuối:** 2026-12-10
+- **Cập nhật lần cuối:** 2026-12-13
 
 Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xong. Quy trình xem `docs/luat-agent.md`.
 
@@ -49,7 +49,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | Task | Việc | Giờ | Trạng thái | Ngày xong | Ghi chú |
 | --- | --- | --- | --- | --- | --- |
 | iS1-01 | Domain model | 1 | Xong | 2026-12-10 | 5 thực thể MVP (Wallet, Category, Transaction, Budget, KeywordRule) + MonthStartDay (1–28) + CategoryType/TransactionSource(5)/BudgetPeriod + mở rộng Money (.zero, -, sum); khóa chính UUID, Sendable, init throws(DomainModelError), chỉ import Foundation; 29 test/8 suite xanh, độ phủ Model 98,18% (7 file mới/sửa 100%), lint và build sạch; rà soát 1 lần + rà lại 1 lần (ngoại lệ phần cuối DomainModelTests.swift) |
-| iS1-02 | SwiftData schema | 3 | Chưa làm |  |  |
+| iS1-02 | SwiftData schema | 3 | Xong | 2026-12-13 | 5 @Model MVP trong `SchemaV1: VersionedSchema` chuẩn CloudKit (mặc định/optional, 6 mảng quan hệ optional có `inverse:` rõ ràng, tách `wallet`/`toWallet`, `#Index`, không unique/`.deny`), `Int64`, enum rawValue, cột xóa mềm `deletedAt`; mapper hai chiều + `DataMappingError`; `AppIdentifiers` đặt Bundle ID & App Group ID 1 chỗ; bật App Groups `group.hung.lct.chitieu` (`ChiTieu.entitlements`), `PersistenceContainer` (`cloudKitDatabase: .none`), đã mở thành công trên Simulator và iPhone thật (Personal Team); `DataTests` 10/10 xanh, lint và build sạch; rà soát 1 lần (ngoại lệ cho phần entity, mapper và test cuối) |
 | iS1-03 | Truy vấn | 2 | Chưa làm |  |  |
 | iS1-04 | Test dữ liệu và khung migration | 2 | Chưa làm |  |  |
 | iS1-05 | String Catalog | 1 | Chưa làm |  | Trả nợ chuỗi hard-code của iS0-06 |
@@ -107,6 +107,9 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | 2026-11-19 | iS0-05 | Sửa colorset `BrandPrimary` (sáng `#1E7A4E`) và `BrandTintBackground` (sáng `#E6F5EC`); sửa `DesignSystemPreview` (chữ trên nền nhấn theo color scheme, thẻ `separator`, bỏ `cardPrimary`) | Người dùng xác nhận `ngoại lệ:` trong phiên mentor |
 | 2026-11-20 | iS0-08 | Viết `Token.swift`, `TextNormalizer.swift`, `Tokenizer.swift` và test | Người dùng xác nhận `ngoại lệ:` sau khi xem khung mẫu |
 | 2026-12-10 | iS1-01 | Chỉnh góp ý mục 1–5 và bổ sung test mục 6 (`Budget`, `KeywordRule`, `DomainEnums`) trong `Core/Tests/ModelTests/DomainModelTests.swift` | Người dùng xác nhận `ngoại lệ:` sau khi đã tự viết các suite 1–5 |
+| 2026-12-11 | iS1-02 | Cập nhật `SchemaV1.models` và thêm `TransactionEntity`, `BudgetEntity`, `KeywordRuleEntity` trong `Core/Sources/Data/SchemaV1.swift` | Người dùng xác nhận `ngoại lệ:` sau khi đã tự viết `WalletEntity` và `CategoryEntity` |
+| 2026-12-11 | iS1-02 | Hoàn thiện mapper hai chiều cho `TransactionEntity`, `BudgetEntity`, `KeywordRuleEntity` trong `Core/Sources/Data/EntityMapping.swift` | Người dùng xác nhận `ngoại lệ:` sau khi đã tự viết mapper `WalletEntity` và `CategoryEntity` |
+| 2026-12-13 | iS1-02 | Sửa lỗi và hoàn thiện các test chuyển đổi hai chiều trong `Core/Tests/DataTests/EntityMappingTests.swift` | Người dùng xác nhận `ngoại lệ:` sau khi đã tự viết khung `init()` và các test đầu |
 
 ## Nhật ký sprint
 

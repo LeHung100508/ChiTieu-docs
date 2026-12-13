@@ -40,3 +40,40 @@ Không sửa docs/task-ios.html, kế hoạch hay đặc tả. Nếu thấy task
 BẮT ĐẦU
 Làm mục 4 và 13.4, báo kết quả tối đa 8 dòng, rồi chờ tôi nói "lý thuyết" để vào Bước 2 của iS1-01.
 ```
+
+## Mốc lead rà
+
+Lead không rà từng task; mentor vẫn rà mỗi task theo mục 5 và mục 8 của luật. Lead rà ở các mốc dưới đây (quyết định của người dùng ngày 2026-12-13). Khi một task trong cột "Sau task" đóng xong, mentor nhắc người dùng gọi lead rà, và chưa sang task kế tiếp cho tới khi người dùng báo lead đã rà, hoặc người dùng chủ động bỏ qua mốc đó.
+
+| Mốc | Sau task | Lead rà gì |
+| --- | --- | --- |
+| 1 | iS1-04 | Tầng dữ liệu: schema, delete rule, truy vấn, xóa mềm, test, khung migration |
+| 2 | iS1-08 | Repository, luật nghiệp vụ (bí danh, chặn xóa, ví mặc định), cấu hình, DI và fake, trước khi làm giao diện |
+| 3 | iS1-13 | Cuối sprint: "Xong khi" của iS1, kết quả chạy máy thật, nợ kỹ thuật, chuyển lượt sang Android S2 |
+
+Ngoài các mốc, người dùng gọi lead khi mentor đề xuất đổi phạm vi, giờ hoặc phụ thuộc của task. Đã có một lần rà ngoài mốc sau iS1-02 (2026-12-13).
+
+## Ghi chú của lead cho mentor
+
+Đọc phần này trước khi hướng dẫn task tiếp theo. Lead cập nhật sau mỗi lần rà; mục đã xử lý thì mentor ghi "(đã xử lý <ngày>)" ngay sau mục đó.
+
+### Rà sau iS1-01 và iS1-02 (2026-12-13)
+
+Lead đã chạy trên nhánh `task/iS1-02-swiftdata-schema` (code iS1-02 chưa commit): `swift format lint --strict` sạch, `swiftlint lint --strict` sạch, `swift test` của Core (Model 29, Data 10, Parser 35 và các target khác) và Features đều xanh, `xcodebuild` cho simulator `BUILD SUCCEEDED`, không có cảnh báo. iS1-01 đã merge vào `main` (PR #13).
+
+**Việc đầu tiên của iS1-03 (trước khi viết truy vấn):**
+1. `Core/Sources/Data/SchemaV1.swift`: quan hệ `CategoryEntity.budgets` và `CategoryEntity.keywordRules` đang dùng `.nullify`. Xóa một danh mục có ngân sách thì ngân sách đó còn lại với `category == nil`, tức là biến thành **ngân sách tổng**; luật từ khóa thì mất danh mục và `toDomain()` ném lỗi. Bản Android dùng `CASCADE` cho cả hai (`BudgetEntity.kt`, `KeywordRuleEntity.kt`). Hướng sửa: đổi hai quan hệ này sang `.cascade` (CloudKit cho phép `.cascade`, chỉ cấm `.deny`), thêm test xóa danh mục thì ngân sách và luật từ khóa của nó cũng mất. Schema V1 chưa phát hành nên sửa thẳng trong V1. Nếu store cũ trên máy không mở được thì xóa app rồi cài lại, vì dữ liệu hiện chỉ là dữ liệu thử.
+
+**Cần chốt trong iS1-03 và ghi vào `docs/hoc/`:**
+2. **Ranh giới `@Model`:** các entity đang `public`, và `ChiTieuApp` gắn `.modelContainer` vào `WindowGroup`, nên Feature có thể dùng `@Query` trực tiếp trên entity, đi vòng qua repository. Đề xuất mặc định: Feature không dùng `@Query`, chỉ đi qua repository (iS1-07). Khi làm iS1-07, cân nhắc hạ entity xuống `internal` hoặc `package`, test dùng `@testable import`.
+3. **Lỗi chuyển đổi trong danh sách:** `toDomain()` ném lỗi khi thiếu quan hệ bắt buộc, ví dụ giao dịch mất `wallet`. Về sau, khi đồng bộ CloudKit, bản ghi có thể về trước quan hệ của nó. Nếu repository dùng `try` cho cả danh sách thì một bản ghi lỗi làm hỏng cả màn hình. Chốt cách xử lý (đề xuất: bỏ qua bản ghi lỗi, ghi log không kèm nội dung giao dịch) và có test.
+4. **Xóa mềm:** struct `Transaction` không có `deletedAt`. Mọi truy vấn giao dịch và mọi phép tính số dư phải lọc `deletedAt == nil` ngay trong `#Predicate`. Có test với một giao dịch đã xóa mềm.
+5. **Thứ tự danh sách ví:** `WalletEntity` không có `sortOrder` hay `createdAt`, nên thứ tự ví trên màn hình không ổn định. Đối chiếu mockup và S1-09 bên Android. Nếu cần thì thêm thuộc tính ngay ở iS1-03, khi chưa có dữ liệu thật.
+
+**Cho các task sau:**
+6. iS1-04: `PersistenceContainer` chưa truyền `migrationPlan:` vào `ModelContainer`. Khi dựng `SchemaMigrationPlan` thì cả container thật lẫn container trong bộ nhớ đều phải dùng nó, và test phải mở store qua đúng đường đó.
+7. `CategoryEntity.init` chưa có giá trị mặc định như 4 entity còn lại (đã nêu ở `docs/hoc/iS1-02-ra-soat.md`). Sửa khi làm iS1-06.
+8. `ChiTieuApp` gọi `fatalError` khi không mở được container. Tạm chấp nhận cho MVP. Lead sẽ xét một màn báo lỗi khi chia iS4.
+9. Chưa kiểm chứng `#Index` và thuộc tính mảng `aliases: [String]` có tương thích khi bật CloudKit hay không. Để kiểm ở iS8, không chặn iS1.
+
+**Về cách học:** ở iS1-02, phần lớn entity, mapper và test được viết theo ngoại lệ. iS1-03 (truy vấn `#Predicate`, `FetchDescriptor`) là phần cốt lõi của SwiftData. Mentor chia bước nhỏ, đưa ví dụ khác bài toán, để người dùng tự viết phần lớn; chỉ đề nghị ngoại lệ khi người dùng đã kẹt ở mức gợi ý 4.
