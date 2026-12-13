@@ -82,3 +82,33 @@ Lệnh lead đã chạy trên nhánh `task/iS1-02-swiftdata-schema` (code chưa 
 3. Mapper ném lỗi có kiểu (`DataMappingError`), không force unwrap; lint, test, build đều sạch.
 
 **Kết luận:** Chưa đóng được task. Sửa Bắt buộc 1 và Nên sửa 1 (hoặc người dùng chủ động hoãn Nên sửa 1 vào Nợ kỹ thuật), rồi gọi lead rà lại. Chưa commit code iS1-02 cho tới khi lead kết luận "Đóng được".
+
+## Lead rà lại lần 1 (2026-12-13)
+
+Chỉ rà phần đã thay đổi sau "Rà soát của lead (2026-12-13)".
+
+Lệnh lead đã chạy trên nhánh `task/iS1-02-swiftdata-schema` (code chưa commit):
+- `swift format lint --recursive --strict ChiTieu Core Features` → sạch
+- `swiftlint lint --strict` → sạch
+- `swift test --package-path Core` → xanh (Data 11, Model 29, Parser 35, DesignSystem 4, CoreTesting 1)
+- `swift test --package-path Features` → xanh
+- `xcodebuild -scheme ChiTieu -destination 'generic/platform=iOS Simulator' build` → `BUILD SUCCEEDED`, không có cảnh báo
+
+### Các mục lần trước
+
+| Mục | Bằng chứng | Kết quả |
+| --- | --- | --- |
+| Bắt buộc sửa 1: `budgets`, `keywordRules` dùng `.cascade` | `Core/Sources/Data/SchemaV1.swift:76`, `:78`; test `deletingCategoryCascadesBudgetsAndKeywordRules` (`Core/Tests/DataTests/EntityMappingTests.swift:232`): xóa danh mục A thì ngân sách và luật của A mất, ngân sách của B và giao dịch vẫn còn | Đã sửa |
+| Nên sửa 1: `WalletEntity.createdAt` | `SchemaV1.swift:24` (`#Index` có `createdAt`), `:32`, `:48`, `:57`; mapper `init(from:createdAt:)` trong `EntityMapping.swift`; `walletRoundTrip` kiểm `createdAt` (`EntityMappingTests.swift:36-40`) | Đã sửa |
+| Gợi ý 1: mặc định cho `CategoryEntity.init` | `SchemaV1.swift:81-83`: có mặc định cho `id`, `name`, `typeRawValue`, `isHidden`, `sortOrder` (`icon`, `color` vẫn bắt buộc, chấp nhận được) | Đã làm |
+| Link nguồn cho "CloudKit cấm `.deny`" | `docs/hoc/iS1-02-swiftdata-schema.md` dẫn [Creating a Core Data Model for CloudKit](https://developer.apple.com/documentation/coredata/creating-a-core-data-model-for-cloudkit); lead đã mở trang, có câu "CloudKit doesn't support the Deny deletion rule", cùng các câu về unique constraint và quan hệ optional | Đã kiểm chứng |
+
+### Bắt buộc sửa (0)
+
+### Nên sửa (0)
+
+### Gợi ý thêm để học (2)
+1. Lần này schema đổi (thêm `createdAt`). Mở app một lần trên simulator và trên iPhone. Nếu store cũ không mở được thì xóa app rồi cài lại, vì dữ liệu hiện chỉ là dữ liệu thử. Không chặn việc đóng task.
+2. `createdAt` không có trên struct `Wallet`, nên `WalletEntity(from:createdAt:)` chỉ dùng khi **tạo mới**. Ở iS1-07, khi sửa ví, repository phải cập nhật từng thuộc tính trên entity đang có, không tạo entity mới từ struct; nếu không, `createdAt` sẽ bị đặt lại và thứ tự ví bị đổi. Lead đã ghi vào ghi chú cho mentor.
+
+**Kết luận:** Đóng được task.

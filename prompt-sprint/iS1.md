@@ -63,7 +63,7 @@ Thay cho bảng "Mốc lead rà" trước đây. Mỗi task của sprint:
 - Nên sửa 1: thêm `createdAt` cho `WalletEntity` để sắp xếp ví ổn định.
 - Gợi ý 1: giá trị mặc định cho `CategoryEntity.init`.
 
-Code iS1-02 chưa commit; sửa trên cùng nhánh `task/iS1-02-swiftdata-schema`, chưa sang iS1-03 cho tới khi lead kết luận "Đóng được".
+Code iS1-02 chưa commit; sửa trên cùng nhánh `task/iS1-02-swiftdata-schema`, chưa sang iS1-03 cho tới khi lead kết luận "Đóng được". (đã xử lý 2026-12-13: lead rà lại lần 1, Đóng được)
 
 **Cần chốt trong iS1-03 và ghi vào `docs/hoc/`:**
 1. **Ranh giới `@Model`:** các entity đang `public`, và `ChiTieuApp` gắn `.modelContainer` vào `WindowGroup`, nên Feature có thể dùng `@Query` trực tiếp trên entity, đi vòng qua repository. Đề xuất mặc định: Feature không dùng `@Query`, chỉ đi qua repository (iS1-07). Khi làm iS1-07, cân nhắc hạ entity xuống `internal` hoặc `package`, test dùng `@testable import`.
@@ -72,6 +72,7 @@ Code iS1-02 chưa commit; sửa trên cùng nhánh `task/iS1-02-swiftdata-schema
 4. **Thứ tự ví:** dùng `createdAt` (sau khi sửa Nên sửa 1 của iS1-02) trong truy vấn danh sách ví, có test thứ tự.
 
 **Cho các task sau:**
+5a. iS1-07: `createdAt` chỉ có trên `WalletEntity`, không có trên struct `Wallet`. Khi sửa ví, repository cập nhật từng thuộc tính trên entity đang có, không tạo entity mới từ struct (nếu không, `createdAt` bị đặt lại và thứ tự ví đổi). Có test: sửa tên ví thì thứ tự ví không đổi.
 5. iS1-04: `PersistenceContainer` chưa truyền `migrationPlan:` vào `ModelContainer`. Khi dựng `SchemaMigrationPlan` thì cả container thật lẫn container trong bộ nhớ đều phải dùng nó, và test phải mở store qua đúng đường đó.
 6. `ChiTieuApp` gọi `fatalError` khi không mở được container. Tạm chấp nhận cho MVP. Lead sẽ xét một màn báo lỗi khi chia iS4.
 7. Chưa kiểm chứng `#Index` và thuộc tính mảng `aliases: [String]` có tương thích khi bật CloudKit hay không. Để kiểm ở iS8, không chặn iS1.

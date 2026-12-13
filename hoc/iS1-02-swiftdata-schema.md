@@ -12,7 +12,7 @@
   2. **Mọi thuộc tính không optional phải có giá trị mặc định** (ví dụ `var name: String = ""`, `var amount: Int64 = 0`).
   3. **Mọi quan hệ (`@Relationship`) phải là optional**, kể cả quan hệ một-nhiều (`var transactions: [TransactionEntity]?`).
   4. **Khai báo `inverse:` rõ ràng**, nhất là khi có 2 quan hệ trỏ cùng một model (`TransactionEntity` có cả `wallet` và `toWallet` trỏ sang `WalletEntity`) hoặc tự tham chiếu (`CategoryEntity` có `parent` và `children`).
-  5. **Không dùng `deleteRule: .deny`** (CloudKit chỉ hỗ trợ `.nullify`, `.cascade`, `.noAction`). Luật chặn trùng bí danh và chặn xóa danh mục sẽ viết ở Repository (`iS1-07`).
+  5. **Không dùng `deleteRule: .deny`** (CloudKit không hỗ trợ quy tắc `Deny` — xem [Creating a Core Data Model for CloudKit](https://developer.apple.com/documentation/coredata/creating-a-core-data-model-for-cloudkit) mà SwiftData dùng bên dưới; chỉ dùng `.nullify`, `.cascade`, `.noAction`). Luật chặn trùng bí danh và chặn xóa danh mục sẽ viết ở Repository (`iS1-07`).
 - **`VersionedSchema` (tương đương `exportSchema` ở Room):** Gói toàn bộ 5 `@Model` vào `enum SchemaV1: VersionedSchema` với `versionIdentifier = Schema.Version(1, 0, 0)` để khóa "ảnh chụp" V1 cho migration ở `iS1-04`.
 - **Enum, tiền tệ và xóa mềm trong SwiftData:** Lưu enum bằng `rawValue: String` (ổn định khi đổi schema và khớp NFR-16), tiền tệ bằng `Int64` (NFR-06), và thêm cột `deletedAt: Date?` trên `TransactionEntity` cho xóa mềm 5 giây. Dùng `#Index` (iOS 18+) cho các cột hay lọc như `occurredAt`, `deletedAt`, `id`.
 - **App Group & `ModelConfiguration`:** Bật capability **App Groups** trong Signing & Capabilities của target `ChiTieu` (dùng được với Personal Team miễn phí, kể cả trên iPhone thật; lưu ý app cài bằng Personal Team hết hạn sau khoảng 7 ngày). Đặt `groupContainer: .identifier(...)` lấy từ **một hằng duy nhất** và `cloudKitDatabase: .none` (tới `iS8` mới bật CloudKit).
@@ -64,6 +64,8 @@ enum LibrarySchemaV1: VersionedSchema {
 ## Đọc thêm
 
 - [Apple Developer – Syncing model data across a person's devices (CloudKit + SwiftData)](https://developer.apple.com/documentation/swiftdata/syncing-model-data-across-a-persons-devices)
+- [Apple Developer – Creating a Core Data Model for CloudKit (quy tắc Deny)](https://developer.apple.com/documentation/coredata/creating-a-core-data-model-for-cloudkit)
+- [Apple Developer – Schema.Relationship.DeleteRule](https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum)
 - [Apple Developer – VersionedSchema](https://developer.apple.com/documentation/swiftdata/versionedschema)
 - [Apple Developer – ModelConfiguration](https://developer.apple.com/documentation/swiftdata/modelconfiguration)
 - [Apple Developer – Index macro (`#Index`)](https://developer.apple.com/documentation/swiftdata/index(_:))
