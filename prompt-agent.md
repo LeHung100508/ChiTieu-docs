@@ -93,15 +93,13 @@ Dùng các câu lệnh ngắn ở mục 10 của luật: `bắt đầu`, `lý th
 
 ## Khi kết thúc một task (bản iOS)
 
-1. **Trước khi báo `xong task`:** tự chạy hai lệnh lint chuẩn, `swift test` cho Core và Features, và build app. Không tự đổi trạng thái trong `tien-do-ios.md`, không tự viết bản rà soát.
-2. **Báo mentor `xong task`.** Mentor rà và ghi vào `docs/hoc/<mã-task>-ra-soat.md`, kèm bảng "Tiêu chí → bằng chứng" và "Đối chiếu Android" (mục 8 và 13.6 của luật). Sửa cho tới khi mentor kết luận "Đóng được task".
-3. **Commit theo hai bước** theo lệnh mentor đưa: commit và push `docs/` trước, rồi commit code cùng con trỏ `docs` (`git add docs`) và push nhánh `task/<mã-task>-…`. Mở PR.
-4. **Rà độc lập trước khi merge** với task dữ liệu và logic (model, schema, truy vấn, repository, luật nghiệp vụ, view model). Trong Claude Code, mở một phiên mới ở gốc repo, đứng ở nhánh của task và chạy `/code-review medium`. Lỗi nào phiên đó nêu ra thì chuyển cho mentor đánh giá và hướng dẫn sửa. Task chỉ làm giao diện thì bỏ qua bước này, vì lỗi giao diện sẽ được bắt khi chạy máy thật.
-5. **Chờ CI xanh rồi merge PR.** Về `main`: `git switch main`, rồi `git pull`.
-6. **Xem bảng "Mốc lead rà"** trong `docs/prompt-sprint/<mã-sprint>.md`. Task vừa đóng có trong bảng thì mở phiên lead, nói "rà mốc N của <mã-sprint>", chờ lead ghi chú xong rồi báo mentor "lead đã rà". Không có trong bảng thì sang bước 7.
-7. **Sang task kế tiếp:** tạo nhánh mới từ `main` (`git switch -c task/<mã-task>-<chủ-đề>`), rồi báo mentor `bắt đầu`.
+1. **Báo mentor `xong task`.** Mentor tự chạy lint, test, build; còn lỗi thì sửa theo hướng dẫn. Đừng tự đổi trạng thái trong `tien-do-ios.md`.
+2. **Gọi lead rà.** Mở phiên lead (hoặc quay lại phiên lead đang có), nói: `rà <mã-task>`. Lead ghi kết quả vào `docs/hoc/<mã-task>-ra-soat.md` và đổi trạng thái task.
+3. **Quay lại mentor**, nói: `lead đã rà <mã-task>, đọc docs/hoc/<mã-task>-ra-soat.md và hướng dẫn tôi sửa`. Sửa xong thì gọi lead `rà lại <mã-task>`. Lặp tới khi lead kết luận "Đóng được task".
+4. **Commit theo lệnh mentor đưa:** commit và push `docs/` trước, rồi commit code cùng con trỏ `docs` (`git add docs`), push nhánh, mở PR, chờ CI xanh, merge. Về `main`: `git switch main`, rồi `git pull`.
+5. **Sang task kế tiếp:** `git switch -c task/<mã-task>-<chủ-đề>`, rồi báo mentor `bắt đầu`.
 
-Gọi lead ngoài mốc khi: mentor đề xuất đổi phạm vi, giờ hoặc phụ thuộc của task; bạn thấy điều gì bất thường; hoặc sprint Android tương ứng vừa đóng và cần chia sprint iOS mới.
+Gọi lead ngoài các bước trên khi: mentor đề xuất đổi phạm vi, giờ hoặc phụ thuộc của task; mentor và lead nhận xét khác nhau; hoặc sprint Android tương ứng vừa đóng và cần chia sprint iOS mới.
 
 ## Cuối phiên
 

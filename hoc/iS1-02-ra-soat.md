@@ -26,3 +26,59 @@ Lệnh đã chạy:
 3. Mapper hai chiều kèm `DataMappingError` an toàn không dùng force unwrap; toàn bộ lint, unit test và build app ở Swift 6 mode đều xanh sạch.
 
 **Kết luận:** Đóng được task.
+
+## Rà soát của lead (2026-12-13)
+
+Người rà: agent lead (mục 14 của luật). Bản rà này thay kết luận "Đóng được" ở trên: task chuyển sang **Cần sửa**.
+Mentor đọc phần này, hướng dẫn người dùng sửa theo mục 5 (người dùng tự viết), rồi người dùng gọi lead rà lại.
+
+Lệnh lead đã chạy trên nhánh `task/iS1-02-swiftdata-schema` (code chưa commit):
+- `swift format lint --recursive --strict ChiTieu Core Features` → sạch
+- `swiftlint lint --strict` → sạch
+- `swift test --package-path Core` → xanh (Data 10, Model 29, Parser 35, DesignSystem 4, CoreTesting 1, benchmark XCTest)
+- `swift test --package-path Features` → xanh (6 target)
+- `xcodebuild -scheme ChiTieu -destination 'generic/platform=iOS Simulator' build` → `BUILD SUCCEEDED`, không có cảnh báo
+
+### Tiêu chí → bằng chứng
+
+| Tiêu chí xong (theo `task-ios.html`) | Bằng chứng | Đạt |
+| --- | --- | --- |
+| `@Model` cho 5 thực thể trong `SchemaV1: VersionedSchema` | `Core/Sources/Data/SchemaV1.swift:11-21` (danh sách `models`), các class ở dòng 23, 58, 95, 142, 162 | Đạt |
+| Mọi thuộc tính có mặc định hoặc optional, mọi quan hệ optional | `SchemaV1.swift`: thuộc tính đều có `= …` hoặc `?`; 9 thuộc tính quan hệ đều optional | Đạt |
+| Không `@Attribute(.unique)`, không `.deny` | `grep` không thấy trong `Core/Sources/Data/` | Đạt |
+| Enum lưu raw value, số tiền `Int64`, có cột xóa mềm | `SchemaV1.swift:62, 98` (raw value), `:99, :145` (`Int64`), `:106` (`deletedAt`) | Đạt |
+| Chuyển đổi hai chiều giữa `@Model` và struct domain, có test | `Core/Sources/Data/EntityMapping.swift`; `Core/Tests/DataTests/EntityMappingTests.swift:26-225` (10 test, xanh) | Đạt |
+| Bật App Group; store đặt trong container App Group; ID ở một chỗ | `ChiTieu/ChiTieu.entitlements`; `CODE_SIGN_ENTITLEMENTS` trong `ChiTieu.xcodeproj/project.xcproj`; `Core/Sources/Data/PersistenceContainer.swift:18`; `Core/Sources/Data/AppIdentifiers.swift` | Đạt |
+| App mở được container trên simulator và máy thật | Người dùng xác nhận với mentor; lead chưa chạy lại trên máy | Đạt (theo người dùng) |
+| Build sạch ở Swift 6 mode | `xcodebuild` ở trên, không có cảnh báo | Đạt |
+| Xóa dữ liệu cha không để lại dữ liệu con sai nghĩa (yêu cầu ngầm của "schema đúng ngay từ đầu") | Xem Bắt buộc sửa 1 | **Chưa đạt** |
+
+### Đối chiếu Android (S1-02, `core/database/.../model/*Entity.kt` trên GitHub)
+
+| Điểm so sánh | Android | iOS | Giống/Khác | Lý do / kết luận |
+| --- | --- | --- | --- | --- |
+| Xóa danh mục → ngân sách | `BudgetEntity`: `onDelete = CASCADE` | `CategoryEntity.budgets`: `.nullify` | Khác | **Sai**: ngân sách thành ngân sách tổng. Bắt buộc sửa 1 |
+| Xóa danh mục → luật từ khóa | `KeywordRuleEntity`: `CASCADE` | `CategoryEntity.keywordRules`: `.nullify` | Khác | **Sai**: luật mồ côi, `toDomain()` ném lỗi. Bắt buộc sửa 1 |
+| Xóa ví → luật từ khóa | `SET_NULL` | `.nullify` | Giống | – |
+| Xóa ví / danh mục → giao dịch | `RESTRICT` | `.nullify` | Khác | Chấp nhận: CloudKit cấm `.deny`. Chặn xóa sẽ viết trong repository (iS1-07); ví chỉ lưu trữ, không xóa |
+| Xóa danh mục cha → danh mục con | `RESTRICT` | `.nullify` | Khác | Chấp nhận, cùng lý do; repository chặn xóa khi còn con (iS1-07) |
+| Thứ tự danh sách ví | `ORDER BY w.id ASC` (khóa tự tăng, tức thứ tự tạo) | Khóa `UUID`, không có `createdAt` hay `sortOrder` | Khác | **Thiếu** cách sắp xếp ổn định. Nên sửa 1 |
+| Màu ví và danh mục | `color: Long` | `color: String` | Khác | Chấp nhận trong app. Ghi lại để chuyển đổi đúng khi làm file sao lưu chung định dạng (NFR-16, iS8) |
+| Bí danh ví | `List<String>` qua converter JSON | `[String]` | Giống về ý nghĩa | Chưa kiểm chứng khi bật CloudKit (iS8) |
+| Tìm kiếm toàn văn | Bảng FTS4 | Không có | Khác | Đúng kế hoạch: FR-20 làm ở iS3 bằng `#Predicate` |
+
+### Bắt buộc sửa (1)
+1. `Core/Sources/Data/SchemaV1.swift:73` và `:75` – quan hệ `budgets` và `keywordRules` của `CategoryEntity` dùng `.nullify`. Vì sao: xóa một danh mục thì ngân sách của nó còn lại với `category == nil`, mà `nil` lại mang nghĩa "ngân sách tổng" (`Budget.categoryId == nil`), tức là sai dữ liệu một cách âm thầm; luật từ khóa thì mất danh mục bắt buộc, `toDomain()` ném `missingRequiredRelationship`. Bản Android dùng `CASCADE` cho cả hai. Hướng sửa: đổi hai quan hệ sang `.cascade` (CloudKit cho phép, chỉ cấm `.deny`); thêm test trong `DataTests`: tạo danh mục có ngân sách và luật từ khóa, cùng một danh mục khác có ngân sách, xóa danh mục thứ nhất rồi `save`, kiểm tra ngân sách và luật của nó đã mất, còn ngân sách của danh mục kia và mọi giao dịch vẫn còn. Schema V1 chưa phát hành nên sửa thẳng trong V1; nếu store cũ trên máy không mở được thì xóa app rồi cài lại. Tài liệu: [Schema.Relationship.DeleteRule](https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum). Việc CloudKit cấm `.deny` thì lead chưa tìm được trang Apple ghi cho SwiftData, mentor kiểm rồi bổ sung link (nếu không tìm thấy thì ghi "chưa kiểm chứng").
+
+### Nên sửa (1)
+1. `Core/Sources/Data/SchemaV1.swift:23-56` – `WalletEntity` không có thuộc tính nào để sắp xếp ổn định. Vì sao: Android sắp ví theo khóa tự tăng (thứ tự tạo); iOS dùng `UUID` nên không có thứ tự đó, danh sách ví ở onboarding, màn Ví và Cài đặt sẽ đổi thứ tự lung tung. Thêm thuộc tính sau khi có dữ liệu thật thì phải viết migration. Hướng sửa: thêm `createdAt: Date` có giá trị mặc định vào `WalletEntity` (gán khi tạo, mapper giữ nguyên khi sửa). Có cần đưa lên struct `Wallet` hay chỉ dùng trong repository thì mentor chốt cùng người dùng; thêm test thứ tự ở iS1-03.
+
+### Gợi ý thêm để học (1)
+1. `Core/Sources/Data/SchemaV1.swift:78` – `CategoryEntity.init` chưa có giá trị mặc định cho tham số như 4 entity còn lại (đã nêu ở rà soát của mentor). Có thể sửa luôn lần này.
+
+### Điểm làm tốt
+1. Đủ ràng buộc CloudKit; tách `wallet` và `toWallet` với `inverse:` rõ ràng.
+2. Bundle ID và App Group ID đặt ở một chỗ (`AppIdentifiers`), App Group bật được với Personal Team.
+3. Mapper ném lỗi có kiểu (`DataMappingError`), không force unwrap; lint, test, build đều sạch.
+
+**Kết luận:** Chưa đóng được task. Sửa Bắt buộc 1 và Nên sửa 1 (hoặc người dùng chủ động hoãn Nên sửa 1 vào Nợ kỹ thuật), rồi gọi lead rà lại. Chưa commit code iS1-02 cho tới khi lead kết luận "Đóng được".

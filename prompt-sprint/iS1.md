@@ -18,10 +18,11 @@ CÁCH HƯỚNG DẪN
 - Với lựa chọn thiết kế: đưa phương án đề xuất dạng bảng ngắn để người dùng xác nhận, không hỏi dồn nhiều câu.
 - Kiểm API trên developer.apple.com trước khi khuyên. Không chắc thì nói là không chắc.
 
-RÀ SOÁT
-- Mỗi task một file docs/hoc/<mã-task>-ra-soat.md theo mẫu mục 8. Rà lại thì nối thêm "## Rà lại lần N (YYYY-MM-DD)" vào cùng file.
-- Luôn tự chạy: swift format lint, swiftlint lint --strict, swift test cho Core và Features, xcodebuild build app. Không tin kết quả người dùng tự báo.
-- Cột trạng thái trong docs/tien-do-ios.md do mentor đổi. Người dùng hay tự ghi Xong, hoặc tự viết bản rà soát kết luận "Đóng được" quá sớm. Gặp thì đổi lại và rà thật.
+RÀ SOÁT (từ 2026-12-13, mục 14 của luật)
+- Lead rà mọi task, không phải mentor. Khi người dùng báo "xong task": tự chạy swift format lint, swiftlint lint --strict, swift test cho Core và Features, xcodebuild build app (không tin kết quả người dùng tự báo). Còn lỗi thì hướng dẫn sửa trước. Sạch thì đổi trạng thái sang Chờ rà soát và nhắc người dùng gọi lead.
+- Lead ghi kết quả vào docs/hoc/<mã-task>-ra-soat.md, phần "## Rà soát của lead (<ngày>)" hoặc "## Lead rà lại lần N (<ngày>)". Đọc phần đó, đổi trạng thái theo kết luận của lead (Cần sửa hoặc Xong), rồi hướng dẫn người dùng sửa từng mục theo mục 5 (người dùng tự viết). Mục nào thấy lead nhận xét sai thì nói rõ lý do kèm nguồn, để người dùng chuyển lại cho lead.
+- Chỉ đưa lệnh commit đóng task khi lead đã kết luận "Đóng được task".
+- Người dùng hay tự ghi Xong, hoặc tự viết bản rà soát kết luận "Đóng được" quá sớm. Gặp thì đổi lại.
 - Kiểm mọi số liệu trong bảng hay báo cáo người dùng viết, so với file nguồn hoặc lần chạy thật. Ở iS0-13 từng có dữ liệu không có thật.
 - Đối chiếu với docs/mockup/ios-*.html, wireframe và NFR iOS: NFR-11 (Dynamic Type, 44 pt, VoiceOver), NFR-12 (String Catalog vi/en).
 
@@ -41,44 +42,39 @@ BẮT ĐẦU
 Làm mục 4 và 13.4, báo kết quả tối đa 8 dòng, rồi chờ tôi nói "lý thuyết" để vào Bước 2 của iS1-01.
 ```
 
-## Mốc lead rà
+## Quy trình rà soát (người dùng quyết định ngày 2026-12-13)
 
-Lead không rà từng task; mentor vẫn rà mỗi task theo mục 5 và mục 8 của luật. Lead rà ở các mốc dưới đây (quyết định của người dùng ngày 2026-12-13). Khi một task trong cột "Sau task" đóng xong, mentor nhắc người dùng gọi lead rà, và chưa sang task kế tiếp cho tới khi người dùng báo lead đã rà, hoặc người dùng chủ động bỏ qua mốc đó.
+Thay cho bảng "Mốc lead rà" trước đây. Mỗi task của sprint:
 
-| Mốc | Sau task | Lead rà gì |
-| --- | --- | --- |
-| 1 | iS1-04 | Tầng dữ liệu: schema, delete rule, truy vấn, xóa mềm, test, khung migration |
-| 2 | iS1-08 | Repository, luật nghiệp vụ (bí danh, chặn xóa, ví mặc định), cấu hình, DI và fake, trước khi làm giao diện |
-| 3 | iS1-13 | Cuối sprint: "Xong khi" của iS1, kết quả chạy máy thật, nợ kỹ thuật, chuyển lượt sang Android S2 |
-
-Ngoài các mốc, người dùng gọi lead khi mentor đề xuất đổi phạm vi, giờ hoặc phụ thuộc của task. Đã có một lần rà ngoài mốc sau iS1-02 (2026-12-13).
+1. Mentor hướng dẫn theo mục 5, bước 1 đến 3.
+2. Người dùng báo "xong task". Mentor chạy lint, test, build; còn lỗi thì hướng dẫn sửa trước, sạch thì đổi trạng thái sang **Chờ rà soát**.
+3. Người dùng gọi lead. Lead rà và ghi vào `docs/hoc/<mã-task>-ra-soat.md` (bảng "Tiêu chí → bằng chứng", bảng "Đối chiếu Android", các mục sửa, kết luận).
+4. Mentor đọc phần của lead, đổi trạng thái theo kết luận, hướng dẫn sửa. Người dùng sửa xong thì gọi lead rà lại.
+5. Lead kết luận "Đóng được" thì mentor đổi sang **Xong** và đưa lệnh commit; người dùng commit, mở PR, merge, rồi mới sang task kế tiếp.
 
 ## Ghi chú của lead cho mentor
 
-Đọc phần này trước khi hướng dẫn task tiếp theo. Lead cập nhật sau mỗi lần rà; mục đã xử lý thì mentor ghi "(đã xử lý <ngày>)" ngay sau mục đó.
+Đọc phần này trước khi hướng dẫn task tiếp theo. Mục đã xử lý thì mentor ghi "(đã xử lý <ngày>)" ngay sau mục đó.
 
-### Rà sau iS1-01 và iS1-02 (2026-12-13)
+### Sau rà soát iS1-02 (2026-12-13)
 
-Lead đã chạy trên nhánh `task/iS1-02-swiftdata-schema` (code iS1-02 chưa commit): `swift format lint --strict` sạch, `swiftlint lint --strict` sạch, `swift test` của Core (Model 29, Data 10, Parser 35 và các target khác) và Features đều xanh, `xcodebuild` cho simulator `BUILD SUCCEEDED`, không có cảnh báo. iS1-01 đã merge vào `main` (PR #13).
+**Việc ngay bây giờ:** iS1-02 chuyển sang **Cần sửa**. Đọc phần "Rà soát của lead (2026-12-13)" trong `docs/hoc/iS1-02-ra-soat.md` và hướng dẫn người dùng sửa:
+- Bắt buộc sửa 1: delete rule của `CategoryEntity.budgets` và `CategoryEntity.keywordRules` phải là `.cascade` như Android, kèm test.
+- Nên sửa 1: thêm `createdAt` cho `WalletEntity` để sắp xếp ví ổn định.
+- Gợi ý 1: giá trị mặc định cho `CategoryEntity.init`.
 
-**Việc đầu tiên của iS1-03 (trước khi viết truy vấn):**
-1. `Core/Sources/Data/SchemaV1.swift`: quan hệ `CategoryEntity.budgets` và `CategoryEntity.keywordRules` đang dùng `.nullify`. Xóa một danh mục có ngân sách thì ngân sách đó còn lại với `category == nil`, tức là biến thành **ngân sách tổng**; luật từ khóa thì mất danh mục và `toDomain()` ném lỗi. Bản Android dùng `CASCADE` cho cả hai (`BudgetEntity.kt`, `KeywordRuleEntity.kt`). Hướng sửa: đổi hai quan hệ này sang `.cascade` (CloudKit cho phép `.cascade`, chỉ cấm `.deny`), thêm test xóa danh mục thì ngân sách và luật từ khóa của nó cũng mất. Schema V1 chưa phát hành nên sửa thẳng trong V1. Nếu store cũ trên máy không mở được thì xóa app rồi cài lại, vì dữ liệu hiện chỉ là dữ liệu thử.
+Code iS1-02 chưa commit; sửa trên cùng nhánh `task/iS1-02-swiftdata-schema`, chưa sang iS1-03 cho tới khi lead kết luận "Đóng được".
 
 **Cần chốt trong iS1-03 và ghi vào `docs/hoc/`:**
-2. **Ranh giới `@Model`:** các entity đang `public`, và `ChiTieuApp` gắn `.modelContainer` vào `WindowGroup`, nên Feature có thể dùng `@Query` trực tiếp trên entity, đi vòng qua repository. Đề xuất mặc định: Feature không dùng `@Query`, chỉ đi qua repository (iS1-07). Khi làm iS1-07, cân nhắc hạ entity xuống `internal` hoặc `package`, test dùng `@testable import`.
-3. **Lỗi chuyển đổi trong danh sách:** `toDomain()` ném lỗi khi thiếu quan hệ bắt buộc, ví dụ giao dịch mất `wallet`. Về sau, khi đồng bộ CloudKit, bản ghi có thể về trước quan hệ của nó. Nếu repository dùng `try` cho cả danh sách thì một bản ghi lỗi làm hỏng cả màn hình. Chốt cách xử lý (đề xuất: bỏ qua bản ghi lỗi, ghi log không kèm nội dung giao dịch) và có test.
-4. **Xóa mềm:** struct `Transaction` không có `deletedAt`. Mọi truy vấn giao dịch và mọi phép tính số dư phải lọc `deletedAt == nil` ngay trong `#Predicate`. Có test với một giao dịch đã xóa mềm.
-5. **Thứ tự danh sách ví:** `WalletEntity` không có `sortOrder` hay `createdAt`, nên thứ tự ví trên màn hình không ổn định. Đối chiếu mockup và S1-09 bên Android. Nếu cần thì thêm thuộc tính ngay ở iS1-03, khi chưa có dữ liệu thật.
+1. **Ranh giới `@Model`:** các entity đang `public`, và `ChiTieuApp` gắn `.modelContainer` vào `WindowGroup`, nên Feature có thể dùng `@Query` trực tiếp trên entity, đi vòng qua repository. Đề xuất mặc định: Feature không dùng `@Query`, chỉ đi qua repository (iS1-07). Khi làm iS1-07, cân nhắc hạ entity xuống `internal` hoặc `package`, test dùng `@testable import`.
+2. **Lỗi chuyển đổi trong danh sách:** `toDomain()` ném lỗi khi thiếu quan hệ bắt buộc, ví dụ giao dịch mất `wallet`. Về sau, khi đồng bộ CloudKit, bản ghi có thể về trước quan hệ của nó. Nếu repository dùng `try` cho cả danh sách thì một bản ghi lỗi làm hỏng cả màn hình. Chốt cách xử lý (đề xuất: bỏ qua bản ghi lỗi, ghi log không kèm nội dung giao dịch) và có test.
+3. **Xóa mềm:** struct `Transaction` không có `deletedAt`. Mọi truy vấn giao dịch và mọi phép tính số dư phải lọc `deletedAt == nil` ngay trong `#Predicate`. Có test với một giao dịch đã xóa mềm.
+4. **Thứ tự ví:** dùng `createdAt` (sau khi sửa Nên sửa 1 của iS1-02) trong truy vấn danh sách ví, có test thứ tự.
 
 **Cho các task sau:**
-6. iS1-04: `PersistenceContainer` chưa truyền `migrationPlan:` vào `ModelContainer`. Khi dựng `SchemaMigrationPlan` thì cả container thật lẫn container trong bộ nhớ đều phải dùng nó, và test phải mở store qua đúng đường đó.
-7. `CategoryEntity.init` chưa có giá trị mặc định như 4 entity còn lại (đã nêu ở `docs/hoc/iS1-02-ra-soat.md`). Sửa khi làm iS1-06.
-8. `ChiTieuApp` gọi `fatalError` khi không mở được container. Tạm chấp nhận cho MVP. Lead sẽ xét một màn báo lỗi khi chia iS4.
-9. Chưa kiểm chứng `#Index` và thuộc tính mảng `aliases: [String]` có tương thích khi bật CloudKit hay không. Để kiểm ở iS8, không chặn iS1.
+5. iS1-04: `PersistenceContainer` chưa truyền `migrationPlan:` vào `ModelContainer`. Khi dựng `SchemaMigrationPlan` thì cả container thật lẫn container trong bộ nhớ đều phải dùng nó, và test phải mở store qua đúng đường đó.
+6. `ChiTieuApp` gọi `fatalError` khi không mở được container. Tạm chấp nhận cho MVP. Lead sẽ xét một màn báo lỗi khi chia iS4.
+7. Chưa kiểm chứng `#Index` và thuộc tính mảng `aliases: [String]` có tương thích khi bật CloudKit hay không. Để kiểm ở iS8, không chặn iS1.
+8. Mỗi khẳng định về API SwiftData, SwiftUI hay Swift concurrency trong `docs/hoc/` phải kèm link developer.apple.com hoặc swift.org. Không tìm được nguồn thì ghi "chưa kiểm chứng" (mục 8 của luật).
 
-**Từ iS1-03 (quyết định của người dùng ngày 2026-12-13):**
-10. Bản rà soát có bảng "Tiêu chí → bằng chứng" (mục 8 của luật) và bảng "Đối chiếu Android" (mục 13.6). Với iS1-03 đến iS1-08, đối chiếu với S1-03 đến S1-07 và `DefaultWalletManager` của S1-11 bên Android.
-11. Mỗi khẳng định về API SwiftData, SwiftUI hay Swift concurrency trong `docs/hoc/` và trong bản rà soát phải kèm link developer.apple.com hoặc swift.org. Không tìm được nguồn thì ghi "chưa kiểm chứng".
-12. Với task dữ liệu và logic, người dùng sẽ chạy `/code-review medium` trước khi merge (bước 4 của "Khi kết thúc một task" trong `docs/prompt-agent.md`). Khi người dùng gửi lại kết quả, mentor đánh giá từng mục là lỗi thật hay không, rồi hướng dẫn sửa theo mục 5; không coi kết quả đó là đúng sẵn.
-
-**Về cách học:** ở iS1-02, phần lớn entity, mapper và test được viết theo ngoại lệ. iS1-03 (truy vấn `#Predicate`, `FetchDescriptor`) là phần cốt lõi của SwiftData. Mentor chia bước nhỏ, đưa ví dụ khác bài toán, để người dùng tự viết phần lớn; chỉ đề nghị ngoại lệ khi người dùng đã kẹt ở mức gợi ý 4.
+**Về cách học:** ở iS1-02, phần lớn entity, mapper và test được viết theo ngoại lệ. Phần sửa lần này và iS1-03 (truy vấn `#Predicate`, `FetchDescriptor`) là phần cốt lõi của SwiftData. Mentor chia bước nhỏ, đưa ví dụ khác bài toán, để người dùng tự viết phần lớn; chỉ đề nghị ngoại lệ khi người dùng đã kẹt ở mức gợi ý 4.
