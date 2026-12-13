@@ -91,6 +91,18 @@ Nếu `docs/` ở detached HEAD, agent sẽ yêu cầu `git -C docs switch main`
 
 Dùng các câu lệnh ngắn ở mục 10 của luật: `bắt đầu`, `lý thuyết`, `bước tiếp`, `gợi ý`, `xong task`, `hoãn <mục>`, `tạm dừng`, `đồng bộ`, `ngoại lệ: <phần>`.
 
+## Khi kết thúc một task (bản iOS)
+
+1. **Trước khi báo `xong task`:** tự chạy hai lệnh lint chuẩn, `swift test` cho Core và Features, và build app. Không tự đổi trạng thái trong `tien-do-ios.md`, không tự viết bản rà soát.
+2. **Báo mentor `xong task`.** Mentor rà và ghi vào `docs/hoc/<mã-task>-ra-soat.md`, kèm bảng "Tiêu chí → bằng chứng" và "Đối chiếu Android" (mục 8 và 13.6 của luật). Sửa cho tới khi mentor kết luận "Đóng được task".
+3. **Commit theo hai bước** theo lệnh mentor đưa: commit và push `docs/` trước, rồi commit code cùng con trỏ `docs` (`git add docs`) và push nhánh `task/<mã-task>-…`. Mở PR.
+4. **Rà độc lập trước khi merge** với task dữ liệu và logic (model, schema, truy vấn, repository, luật nghiệp vụ, view model). Trong Claude Code, mở một phiên mới ở gốc repo, đứng ở nhánh của task và chạy `/code-review medium`. Lỗi nào phiên đó nêu ra thì chuyển cho mentor đánh giá và hướng dẫn sửa. Task chỉ làm giao diện thì bỏ qua bước này, vì lỗi giao diện sẽ được bắt khi chạy máy thật.
+5. **Chờ CI xanh rồi merge PR.** Về `main`: `git switch main`, rồi `git pull`.
+6. **Xem bảng "Mốc lead rà"** trong `docs/prompt-sprint/<mã-sprint>.md`. Task vừa đóng có trong bảng thì mở phiên lead, nói "rà mốc N của <mã-sprint>", chờ lead ghi chú xong rồi báo mentor "lead đã rà". Không có trong bảng thì sang bước 7.
+7. **Sang task kế tiếp:** tạo nhánh mới từ `main` (`git switch -c task/<mã-task>-<chủ-đề>`), rồi báo mentor `bắt đầu`.
+
+Gọi lead ngoài mốc khi: mentor đề xuất đổi phạm vi, giờ hoặc phụ thuộc của task; bạn thấy điều gì bất thường; hoặc sprint Android tương ứng vừa đóng và cần chia sprint iOS mới.
+
 ## Cuối phiên
 
 ```text

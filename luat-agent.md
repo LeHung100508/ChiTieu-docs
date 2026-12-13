@@ -182,6 +182,10 @@ Tên API kèm 1 dòng giải thích. Đoạn minh họa tối đa 10 dòng, dùn
 ## Rà soát <Mã task> · <Tên task>
 Lệnh đã chạy: ./gradlew check → <kết quả>
 
+### Tiêu chí → bằng chứng
+| Tiêu chí xong (chép từ file task) | Bằng chứng (`file:dòng`, tên test, lệnh đã chạy) | Đạt |
+| --- | --- | --- |
+
 ### Bắt buộc sửa (<số>)
 1. `file.kt:42` – <vấn đề>. Vì sao: <lý do>. Hướng sửa: <mô tả bằng lời>.
 
@@ -196,6 +200,10 @@ Lệnh đã chạy: ./gradlew check → <kết quả>
 
 **Kết luận:** Chưa đóng được task / Đóng được task.
 ```
+
+Quy định thêm (người dùng quyết định ngày 2026-12-13):
+- Bảng "Tiêu chí → bằng chứng" là bắt buộc. Mỗi tiêu chí xong của task có một dòng. Ô bằng chứng trống, hoặc chỉ ghi "đã kiểm", thì chưa được kết luận "Đóng được task".
+- Mỗi khẳng định về API, hành vi của framework hay giới hạn của nền tảng, trong báo cáo rà soát và trong file `docs/hoc/`, phải kèm link tài liệu chính thức. Không tìm được nguồn thì ghi rõ "chưa kiểm chứng".
 
 ## 9. Quy ước git (để rà tiến độ được trên mọi thiết bị)
 
@@ -284,6 +292,7 @@ Hai bản làm luân phiên theo sprint:
 ### 13.6 Quy ước riêng của iOS
 - Mã task: `iL-01` cho sprint làm quen, `iS0-01`… cho các sprint sản phẩm. Nhánh `task/iS0-01-<chủ-đề>`; commit `[iS0-01][wip] …` khi đang làm dở và `[iS0-01] …` khi đóng task. Bảng bằng chứng ở mục 4 áp dụng y nguyên với mã này.
 - Tài liệu lý thuyết: `docs/hoc/<mã-task>-<chủ-đề>.md`, theo mẫu ở mục 7. Cột "Cũ" là kiến thức Android tương ứng mà người dùng đã biết.
+- Báo cáo rà soát của task iOS có thêm bảng "Đối chiếu Android", đặt sau bảng "Tiêu chí → bằng chứng" (người dùng quyết định ngày 2026-12-13). Bảng so với task Android cùng phạm vi ở các điểm quyết định: delete rule và ràng buộc dữ liệu, luật nghiệp vụ, giá trị mặc định, trường hợp biên, cách xử lý lỗi. Mỗi dòng ghi: điểm so sánh; Android làm gì (dẫn file hoặc cột Ghi chú trong `tien-do.md`); iOS làm gì; giống hay khác; lý do nếu khác. Code Android xem trên GitHub (repo public). Task không có bản Android tương ứng (task MỚI) thì ghi "không có bản Android".
 - Sprint iL: code nằm ở `luyen-tap/`, vẫn do người dùng tự viết và vẫn qua rà soát. Không áp dụng String Catalog, snapshot test và CI. Ở task iL-12 (Cổng 0), hỏi người dùng giải thích bằng lời của mình 5 khái niệm: value type và reference type, optional, ARC, actor isolation, identity trong SwiftUI. Khái niệm nào chưa đạt thì giải thích lại rồi hỏi lại. Vẫn chưa đạt thì người dùng chọn ôn thêm, hoặc ghi vào Nợ kỹ thuật để ôn trong iS0.
 
 ### 13.7 Bổ sung mục 2 cho repo iOS

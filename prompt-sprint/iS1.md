@@ -76,4 +76,9 @@ Lead đã chạy trên nhánh `task/iS1-02-swiftdata-schema` (code iS1-02 chưa 
 8. `ChiTieuApp` gọi `fatalError` khi không mở được container. Tạm chấp nhận cho MVP. Lead sẽ xét một màn báo lỗi khi chia iS4.
 9. Chưa kiểm chứng `#Index` và thuộc tính mảng `aliases: [String]` có tương thích khi bật CloudKit hay không. Để kiểm ở iS8, không chặn iS1.
 
+**Từ iS1-03 (quyết định của người dùng ngày 2026-12-13):**
+10. Bản rà soát có bảng "Tiêu chí → bằng chứng" (mục 8 của luật) và bảng "Đối chiếu Android" (mục 13.6). Với iS1-03 đến iS1-08, đối chiếu với S1-03 đến S1-07 và `DefaultWalletManager` của S1-11 bên Android.
+11. Mỗi khẳng định về API SwiftData, SwiftUI hay Swift concurrency trong `docs/hoc/` và trong bản rà soát phải kèm link developer.apple.com hoặc swift.org. Không tìm được nguồn thì ghi "chưa kiểm chứng".
+12. Với task dữ liệu và logic, người dùng sẽ chạy `/code-review medium` trước khi merge (bước 4 của "Khi kết thúc một task" trong `docs/prompt-agent.md`). Khi người dùng gửi lại kết quả, mentor đánh giá từng mục là lỗi thật hay không, rồi hướng dẫn sửa theo mục 5; không coi kết quả đó là đúng sẵn.
+
 **Về cách học:** ở iS1-02, phần lớn entity, mapper và test được viết theo ngoại lệ. iS1-03 (truy vấn `#Predicate`, `FetchDescriptor`) là phần cốt lõi của SwiftData. Mentor chia bước nhỏ, đưa ví dụ khác bài toán, để người dùng tự viết phần lớn; chỉ đề nghị ngoại lệ khi người dùng đã kẹt ở mức gợi ý 4.
