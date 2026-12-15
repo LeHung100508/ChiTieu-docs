@@ -66,16 +66,29 @@ Thay cho bảng "Mốc lead rà" trước đây. Mỗi task của sprint:
 Code iS1-02 chưa commit; sửa trên cùng nhánh `task/iS1-02-swiftdata-schema`, chưa sang iS1-03 cho tới khi lead kết luận "Đóng được". (đã xử lý 2026-12-13: lead rà lại lần 1, Đóng được)
 
 **Cần chốt trong iS1-03 và ghi vào `docs/hoc/`:**
-1. **Ranh giới `@Model`:** các entity đang `public`, và `ChiTieuApp` gắn `.modelContainer` vào `WindowGroup`, nên Feature có thể dùng `@Query` trực tiếp trên entity, đi vòng qua repository. Đề xuất mặc định: Feature không dùng `@Query`, chỉ đi qua repository (iS1-07). Khi làm iS1-07, cân nhắc hạ entity xuống `internal` hoặc `package`, test dùng `@testable import`.
-2. **Lỗi chuyển đổi trong danh sách:** `toDomain()` ném lỗi khi thiếu quan hệ bắt buộc, ví dụ giao dịch mất `wallet`. Về sau, khi đồng bộ CloudKit, bản ghi có thể về trước quan hệ của nó. Nếu repository dùng `try` cho cả danh sách thì một bản ghi lỗi làm hỏng cả màn hình. Chốt cách xử lý (đề xuất: bỏ qua bản ghi lỗi, ghi log không kèm nội dung giao dịch) và có test.
-3. **Xóa mềm:** struct `Transaction` không có `deletedAt`. Mọi truy vấn giao dịch và mọi phép tính số dư phải lọc `deletedAt == nil` ngay trong `#Predicate`. Có test với một giao dịch đã xóa mềm.
-4. **Thứ tự ví:** dùng `createdAt` (sau khi sửa Nên sửa 1 của iS1-02) trong truy vấn danh sách ví, có test thứ tự.
+1. **Ranh giới `@Model`:** các entity đang `public`, và `ChiTieuApp` gắn `.modelContainer` vào `WindowGroup`, nên Feature có thể dùng `@Query` trực tiếp trên entity, đi vòng qua repository. Đề xuất mặc định: Feature không dùng `@Query`, chỉ đi qua repository (iS1-07). Khi làm iS1-07, cân nhắc hạ entity xuống `internal` hoặc `package`, test dùng `@testable import`. (đã xử lý 2026-12-14: đã chốt và ghi trong `docs/hoc/iS1-03-truy-van.md`)
+2. **Lỗi chuyển đổi trong danh sách:** `toDomain()` ném lỗi khi thiếu quan hệ bắt buộc, ví dụ giao dịch mất `wallet`. Về sau, khi đồng bộ CloudKit, bản ghi có thể về trước quan hệ của nó. Nếu repository dùng `try` cho cả danh sách thì một bản ghi lỗi làm hỏng cả màn hình. Chốt cách xử lý (đề xuất: bỏ qua bản ghi lỗi, ghi log không kèm nội dung giao dịch) và có test. (đã xử lý 2026-12-14: chốt trong `docs/hoc/iS1-03-truy-van.md`, cài đặt trong `DataQueries.swift`, có test `skipsCorruptedTransactionsWithoutFailingQueries`)
+3. **Xóa mềm:** struct `Transaction` không có `deletedAt`. Mọi truy vấn giao dịch và mọi phép tính số dư phải lọc `deletedAt == nil` ngay trong `#Predicate`. Có test với một giao dịch đã xóa mềm. (đã xử lý 2026-12-14: lọc trong `#Predicate` ở `DataQueries.swift`, có test ở `DataQueriesTests.swift`)
+4. **Thứ tự ví:** dùng `createdAt` (sau khi sửa Nên sửa 1 của iS1-02) trong truy vấn danh sách ví, có test thứ tự. (đã xử lý 2026-12-14: `SortDescriptor(\WalletEntity.createdAt)` trong `DataQueries.fetchWalletsWithBalance`, có test `walletsSortedByCreatedAtAndArchiveFilter`)
+
+### Sau rà soát iS1-03 (2026-12-14)
+
+**Việc ngay bây giờ:** iS1-03 chuyển sang **Cần sửa** với 3 mục Nên sửa nhỏ, xem phần "Rà soát của lead (2026-12-14)" trong `docs/hoc/iS1-03-ra-soat.md`: mặc định `includeArchived = false` như Android; sửa câu về `didSave` và CloudKit thành "chưa kiểm chứng"; ghi quyết định "ẩn cha thì ẩn cả con" vào `docs/hoc/iS1-03-truy-van.md`. Ngoại lệ của iS1-03 vẫn áp dụng cho phần sửa này. (đã xử lý 2026-12-14: lead rà lại lần 1, Đóng được)
 
 **Cho các task sau:**
+5b. iS1-07: gọi các hàm trong `DataQueries` bên trong `@ModelActor`, không gọi trên `MainActor`. `calculateBalanceDeltas` lấy mọi giao dịch và chuyển từng bản ghi sang struct; chấp nhận cho MVP, lead sẽ đưa phép đo với 10.000 giao dịch (NFR-03) vào iS3.
+5c. Quyết định "ẩn danh mục cha thì ẩn cả con" (sau khi ghi vào `docs/hoc/iS1-03-truy-van.md`) áp dụng cho màn Danh mục ở iS1-11 và cho chọn danh mục ở iS2.
 5a. iS1-07: `createdAt` chỉ có trên `WalletEntity`, không có trên struct `Wallet`. Khi sửa ví, repository cập nhật từng thuộc tính trên entity đang có, không tạo entity mới từ struct (nếu không, `createdAt` bị đặt lại và thứ tự ví đổi). Có test: sửa tên ví thì thứ tự ví không đổi.
 5. iS1-04: `PersistenceContainer` chưa truyền `migrationPlan:` vào `ModelContainer`. Khi dựng `SchemaMigrationPlan` thì cả container thật lẫn container trong bộ nhớ đều phải dùng nó, và test phải mở store qua đúng đường đó.
 6. `ChiTieuApp` gọi `fatalError` khi không mở được container. Tạm chấp nhận cho MVP. Lead sẽ xét một màn báo lỗi khi chia iS4.
 7. Chưa kiểm chứng `#Index` và thuộc tính mảng `aliases: [String]` có tương thích khi bật CloudKit hay không. Để kiểm ở iS8, không chặn iS1.
 8. Mỗi khẳng định về API SwiftData, SwiftUI hay Swift concurrency trong `docs/hoc/` phải kèm link developer.apple.com hoặc swift.org. Không tìm được nguồn thì ghi "chưa kiểm chứng" (mục 8 của luật).
 
-**Về cách học:** ở iS1-02, phần lớn entity, mapper và test được viết theo ngoại lệ. Phần sửa lần này và iS1-03 (truy vấn `#Predicate`, `FetchDescriptor`) là phần cốt lõi của SwiftData. Mentor chia bước nhỏ, đưa ví dụ khác bài toán, để người dùng tự viết phần lớn; chỉ đề nghị ngoại lệ khi người dùng đã kẹt ở mức gợi ý 4.
+**Ngoại lệ cho iS1-03 (người dùng quyết định ngày 2026-12-13, thay cho đoạn "Về cách học" trước đây):** người dùng chưa biết truy vấn SwiftData, tự viết sẽ quá chậm. Trong iS1-03, mentor được đưa code hoàn chỉnh cho từng bước, không cần câu `ngoại lệ:`, theo cách sau:
+- Vẫn chia bước như mục 5 (mỗi bước 15–30 phút). Mỗi bước trước hết giải thích: làm gì, "Vì sao", bảng so sánh với Room/DAO bên Android, link tài liệu Apple.
+- Chỉ đưa code của bước đó khi người dùng yêu cầu (ví dụ "code bước 2"). Code kèm chú thích ngắn ở chỗ quan trọng, và kèm lệnh để người dùng tự chạy kiểm tra (test, build).
+- Người dùng tự dán, tự chạy. Lỗi thì người dùng gửi lại lỗi, mentor giải thích nguyên nhân rồi đưa bản sửa.
+- Sau mỗi bước, hỏi 1–2 câu ngắn để chắc người dùng hiểu đoạn code vừa dán (ví dụ: dòng này lọc gì, bỏ nó đi thì kết quả đổi ra sao). Trả lời chưa đúng thì giải thích lại, không chặn sang bước sau.
+- Vẫn tuân theo các ghi chú 1–4 ở trên, và vẫn qua rà soát của lead như mọi task.
+- Ghi vào cột Ghi chú của iS1-03: "Code do mentor viết theo ngoại lệ của người dùng (2026-12-13)".
+Ngoại lệ này chỉ áp dụng cho iS1-03. Muốn dùng cho task khác thì người dùng báo lead để ghi thêm.
