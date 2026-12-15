@@ -111,6 +111,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | 2026-12-11 | iS1-02 | Hoàn thiện mapper hai chiều cho `TransactionEntity`, `BudgetEntity`, `KeywordRuleEntity` trong `Core/Sources/Data/EntityMapping.swift` | Người dùng xác nhận `ngoại lệ:` sau khi đã tự viết mapper `WalletEntity` và `CategoryEntity` |
 | 2026-12-13 | iS1-02 | Sửa lỗi và hoàn thiện các test chuyển đổi hai chiều trong `Core/Tests/DataTests/EntityMappingTests.swift` | Người dùng xác nhận `ngoại lệ:` sau khi đã tự viết khung `init()` và các test đầu |
 | 2026-12-13 | iS1-03 | Toàn bộ code của task (truy vấn, test), mentor đưa từng bước khi người dùng yêu cầu; người dùng tự dán, tự chạy, trả lời 1–2 câu kiểm tra sau mỗi bước | Người dùng quyết định qua lead: chưa biết truy vấn SwiftData, tự viết quá chậm (xem `docs/prompt-sprint/iS1.md`) |
+| 2026-12-15 | iS1-04 | Toàn bộ code của task (test dữ liệu, migration plan, test store trên đĩa), mentor đưa từng bước khi người dùng yêu cầu; người dùng tự dán, tự chạy, trả lời 1–2 câu kiểm tra sau mỗi bước | Người dùng mở rộng ngoại lệ của iS1-03 qua lead (xem `docs/prompt-sprint/iS1.md`) |
 
 ## Nhật ký sprint
 

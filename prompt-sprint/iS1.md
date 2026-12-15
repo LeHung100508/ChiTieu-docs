@@ -91,4 +91,6 @@ Code iS1-02 chưa commit; sửa trên cùng nhánh `task/iS1-02-swiftdata-schema
 - Sau mỗi bước, hỏi 1–2 câu ngắn để chắc người dùng hiểu đoạn code vừa dán (ví dụ: dòng này lọc gì, bỏ nó đi thì kết quả đổi ra sao). Trả lời chưa đúng thì giải thích lại, không chặn sang bước sau.
 - Vẫn tuân theo các ghi chú 1–4 ở trên, và vẫn qua rà soát của lead như mọi task.
 - Ghi vào cột Ghi chú của iS1-03: "Code do mentor viết theo ngoại lệ của người dùng (2026-12-13)".
-Ngoại lệ này chỉ áp dụng cho iS1-03. Muốn dùng cho task khác thì người dùng báo lead để ghi thêm.
+Ngoại lệ này áp dụng cho iS1-03 và **iS1-04** (người dùng mở rộng cho iS1-04 ngày 2026-12-15, cùng cách làm; cột Ghi chú của iS1-04 ghi "Code do mentor viết theo ngoại lệ của người dùng (2026-12-15)"). Muốn dùng cho task khác thì người dùng báo lead để ghi thêm.
+
+**Phạm vi iS1-04 (lead nhắc, 2026-12-15):** test số dư, khoảng ngày, cộng dồn danh mục con và lọc xóa mềm khi đọc đã có ở iS1-03 (`DataQueriesTests`), không viết lại. Tập trung vào: test sửa entity đang có (riêng ví: `createdAt` và thứ tự không đổi, ghi chú 5a); xóa mềm theo luồng ghi (đặt `deletedAt`, lưu, giao dịch biến mất khỏi danh sách và số dư; xóa `deletedAt` thì quay lại); `SchemaMigrationPlan` chỉ có `SchemaV1`, truyền vào cả container thật lẫn container trong bộ nhớ (ghi chú 5); test mở lại store trên đĩa trong thư mục tạm qua đúng hàm tạo container. Đưa phương án để người dùng chọn cách cho hàm tạo container nhận đường dẫn tạm khi test.
