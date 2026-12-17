@@ -75,7 +75,12 @@ Code iS1-02 chưa commit; sửa trên cùng nhánh `task/iS1-02-swiftdata-schema
 
 **Việc ngay bây giờ:** iS1-03 chuyển sang **Cần sửa** với 3 mục Nên sửa nhỏ, xem phần "Rà soát của lead (2026-12-14)" trong `docs/hoc/iS1-03-ra-soat.md`: mặc định `includeArchived = false` như Android; sửa câu về `didSave` và CloudKit thành "chưa kiểm chứng"; ghi quyết định "ẩn cha thì ẩn cả con" vào `docs/hoc/iS1-03-truy-van.md`. Ngoại lệ của iS1-03 vẫn áp dụng cho phần sửa này. (đã xử lý 2026-12-14: lead rà lại lần 1, Đóng được)
 
+### Sau rà soát iS1-05 (2026-12-17)
+
+**Việc ngay bây giờ:** iS1-05 chuyển sang **Cần sửa**, xem "Rà soát của lead (2026-12-17)" trong `docs/hoc/iS1-05-ra-soat.md`: thống nhất ngôn ngữ dự phòng giữa app (`en`) và package (`vi`), lead đề xuất `vi` cho khớp Android; thêm dòng Ngoại lệ 2026-12-17 cho phần test mentor viết hộ. (đã xử lý 2026-12-17: lead rà lại lần 1, Đóng được; ngôn ngữ dự phòng chốt là `vi`)
+
 **Cho các task sau:**
+5e. Từ iS1-06: mọi package mới có chuỗi (`Core/Data` cho tên danh mục mặc định, các Feature) dùng cùng ngôn ngữ dự phòng đã chốt ở iS1-05, và cùng cách đọc chuỗi đã ghi trong `docs/hoc/iS1-05-string-catalog.md`.
 5d. Khi thêm `SchemaV2` (task nào đổi schema sau này): bước ghi trong test migration phải tạo store bằng `SchemaV1` một cách tường minh, bước mở lại dùng container thật (V2 kèm `ChiTieuMigrationPlan`); gom `Schema(versionedSchema:)` về một chỗ trong `PersistenceContainer`. Xem Gợi ý 1–2 trong `docs/hoc/iS1-04-ra-soat.md`.
 5b. iS1-07: gọi các hàm trong `DataQueries` bên trong `@ModelActor`, không gọi trên `MainActor`. `calculateBalanceDeltas` lấy mọi giao dịch và chuyển từng bản ghi sang struct; chấp nhận cho MVP, lead sẽ đưa phép đo với 10.000 giao dịch (NFR-03) vào iS3.
 5c. Quyết định "ẩn danh mục cha thì ẩn cả con" (sau khi ghi vào `docs/hoc/iS1-03-truy-van.md`) áp dụng cho màn Danh mục ở iS1-11 và cho chọn danh mục ở iS2.
@@ -95,3 +100,15 @@ Code iS1-02 chưa commit; sửa trên cùng nhánh `task/iS1-02-swiftdata-schema
 Ngoại lệ này áp dụng cho iS1-03 và **iS1-04** (người dùng mở rộng cho iS1-04 ngày 2026-12-15, cùng cách làm; cột Ghi chú của iS1-04 ghi "Code do mentor viết theo ngoại lệ của người dùng (2026-12-15)"). Muốn dùng cho task khác thì người dùng báo lead để ghi thêm.
 
 **Phạm vi iS1-04 (lead nhắc, 2026-12-15):** test số dư, khoảng ngày, cộng dồn danh mục con và lọc xóa mềm khi đọc đã có ở iS1-03 (`DataQueriesTests`), không viết lại. Tập trung vào: test sửa entity đang có (riêng ví: `createdAt` và thứ tự không đổi, ghi chú 5a); xóa mềm theo luồng ghi (đặt `deletedAt`, lưu, giao dịch biến mất khỏi danh sách và số dư; xóa `deletedAt` thì quay lại); `SchemaMigrationPlan` chỉ có `SchemaV1`, truyền vào cả container thật lẫn container trong bộ nhớ (ghi chú 5); test mở lại store trên đĩa trong thư mục tạm qua đúng hàm tạo container. Đưa phương án để người dùng chọn cách cho hàm tạo container nhận đường dẫn tạm khi test.
+
+**Ngoại lệ một phần cho iS1-05 (người dùng quyết định ngày 2026-12-16):**
+- Người dùng tự làm theo mục 5 mọi phần của task: `defaultLocalization` trong `Package.swift`, tạo file `.xcstrings`, đổi code sang đọc từ catalog (`bundle: .module`, `LocalizedStringResource` hoặc `String(localized:)`), chuỗi có biến dùng placeholder, Preview vi và en, tên tab trong target app.
+- Riêng phần **điền giá trị chuỗi vào catalog** (bản dịch vi và en của từng khóa): người dùng tự điền 1–2 khóa để học cách làm trong Xcode, mentor điền các khóa còn lại. Mentor được sửa file `.xcstrings` cho đúng phần này (ngoại lệ của mục 13.7), nhưng không sửa code Swift.
+- Chuỗi tiếng Anh mentor tự dịch thì liệt kê trong chat để người dùng duyệt trước khi dùng.
+- Ghi vào cột Ghi chú của iS1-05: "Giá trị chuỗi do mentor điền theo ngoại lệ của người dùng (2026-12-16), trừ các khóa người dùng tự điền".
+
+**Phạm vi iS1-05 (lead nhắc, 2026-12-16):**
+- Trong: 3 chuỗi nợ của DesignSystem (`AmountText.swift` nhãn VoiceOver "Âm … đồng"; `BudgetProgressCard.swift` câu VoiceOver 4 biến và "trên …"), số tiền trong nhãn VoiceOver đọc theo ngôn ngữ thay vì số trần, và 4 tên tab trong `ChiTieu/ContentView.swift`.
+- Ngoài: chữ giữ chỗ trong các Feature và nút "Onboarding" tạm (thay ở iS1-09 trở đi); chuỗi trong `#if DEBUG`; tên danh mục mặc định (iS1-06 tạo catalog cho `Core/Data`); dữ liệu người dùng nhập.
+- Bẫy cần dạy rõ: trong Swift package, mặc định tra bản dịch ở bundle của app, phải chỉ `bundle: .module`; nếu quên, Preview vẫn hiện chuỗi gốc mà không báo lỗi.
+- Kiểm với tài liệu Apple và ghi vào `docs/hoc/`: app cần khai báo gì để iOS hiện mục chọn ngôn ngữ trong Cài đặt (cần cho iS1-12). Không tìm được nguồn thì ghi "chưa kiểm chứng".

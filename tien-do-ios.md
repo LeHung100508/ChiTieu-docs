@@ -1,9 +1,9 @@
 # Tiến độ ChiTieu iOS
 
 - **Repo GitHub:** https://github.com/LeHung100508/ChiTieu-ios.git
-- **Task hiện tại:** iS1-05 String Catalog (Chưa làm). iS1 đã chia 13 task ngày 2026-12-07
+- **Task hiện tại:** iS1-06 Danh mục mặc định (Chưa làm). iS1 đã chia 13 task ngày 2026-12-07
 - **Lượt hiện tại:** iOS iS1 (Android S1 đóng 2026-12-07; lượt sau: Android S2). Ngày 2026-11-12 người dùng đổi thứ tự luân phiên thành iSn ngay sau Sn, để giữ nhịp iOS sau iL. iS0 đóng ngày 2026-11-21, đạt Cổng 1. iL đóng ngày 2026-11-12. S0 đóng ngày 2026-11-01, S0-15 dời sang trước S5. Thứ tự luân phiên xem mục 13.3 của `docs/luat-agent.md`
-- **Cập nhật lần cuối:** 2026-12-16
+- **Cập nhật lần cuối:** 2026-12-17
 
 Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xong. Quy trình xem `docs/luat-agent.md`.
 
@@ -52,7 +52,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | iS1-02 | SwiftData schema | 3 | Xong | 2026-12-13 | 5 @Model MVP trong `SchemaV1: VersionedSchema` chuẩn CloudKit (mặc định/optional, 6 mảng quan hệ optional có `inverse:` rõ ràng, tách `wallet`/`toWallet`, `#Index`, không unique/`.deny`), `Int64`, enum rawValue, cột xóa mềm `deletedAt`; mapper hai chiều + `DataMappingError`; `AppIdentifiers` đặt Bundle ID & App Group ID 1 chỗ; bật App Groups `group.hung.lct.chitieu` (`ChiTieu.entitlements`), `PersistenceContainer` (`cloudKitDatabase: .none`), đã mở thành công trên Simulator và iPhone thật (Personal Team); `DataTests` 10/10 xanh, lint và build sạch; rà soát 1 lần (ngoại lệ cho phần entity, mapper và test cuối). Lead rà 2026-12-13: Bắt buộc sửa delete rule của ngân sách và luật từ khóa (phải là cascade như Android), Nên sửa thứ tự ví — đã sửa đủ 3 mục (`.cascade` + test xóa danh mục, `WalletEntity.createdAt` + index, default cho `CategoryEntity.init`), `DataTests` 11/11 xanh. Lead rà lại lần 1: Đóng được |
 | iS1-03 | Truy vấn | 2 | Xong | 2026-12-14 | Code do mentor viết theo ngoại lệ của người dùng (2026-12-13). `QueryModels` (`WalletWithBalance`, `CategoryNode`, `CategoryTotal`) và `DataQueries` (ví kèm số dư theo `createdAt`, mặc định `includeArchived = false`, cây danh mục, giao dịch theo khoảng nửa mở `[start, end)`, tổng theo danh mục cộng dồn con vào cha; lọc `deletedAt == nil` trong `#Predicate`, bỏ qua bản ghi lỗi + log không lộ nội dung); đã chốt 5 quyết định kiến trúc trong `docs/hoc/iS1-03-truy-van.md`; `DataTests` 17/17 xanh, lint và build sạch. Lead rà 2026-12-14: đã sửa đủ 3 Nên sửa + Gợi ý 1 (mặc định `includeArchived = false` + test, câu `didSave`/CloudKit chưa kiểm chứng, ghi quyết định ẩn cha ẩn con, dùng chung `logMappingError`). Lead rà lại lần 1: Đóng được |
 | iS1-04 | Test dữ liệu và khung migration | 2 | Xong | 2026-12-16 | Code do mentor viết theo ngoại lệ của người dùng (2026-12-15). `ChiTieuMigrationPlan` (`SchemaV1`, `stages = []`), `PersistenceContainer.makeContainer(at:)` (Phương án A) dùng chung hàm nội bộ truyền `migrationPlan` cho cả 3 chế độ (App Group, in-memory, disk URL); `DataLifecycleTests` (sửa ví tại chỗ giữ `createdAt`/thứ tự, sửa giao dịch tại chỗ, vòng đời xóa mềm & hoàn tác) và `MigrationTests` (mở lại store V1 trên đĩa ở thư mục tạm đủ 5 entity); `DataTests` 22/22 xanh, lint và build sạch. Lead rà 2026-12-16: Đóng được (0 Bắt buộc, 0 Nên sửa, 2 Gợi ý về V2) |
-| iS1-05 | String Catalog | 1 | Chưa làm |  | Trả nợ chuỗi hard-code của iS0-06 |
+| iS1-05 | String Catalog | 1 | Xong | 2026-12-17 | Trả nợ chuỗi hard-code của iS0-06. Giá trị chuỗi do mentor điền theo ngoại lệ của người dùng (2026-12-16), trừ các khóa người dùng tự điền (`trên %@`, `Tổng quan`); 2 test bản dịch trong `DesignSystemTests.swift` do mentor viết theo ngoại lệ (2026-12-17). `Core/Package.swift` thêm `defaultLocalization: "vi"`, `Core/Sources/DesignSystem/Resources/Localizable.xcstrings` (3 nhóm chuỗi nợ ở `AmountText`, `BudgetProgressCard` dùng `LocalizedStringResource` + `Bundle.module`, định dạng số tiền VoiceOver & phần trăm bằng `FormatStyle`), `ChiTieu.xcodeproj` đặt `development: "vi"`, `supported: ["Base", "en"]` + `ChiTieu/Localizable.xcstrings` (`sourceLanguage: "vi"`, 4 tên tab), `#Preview` Tiếng Việt/Tiếng Anh đủ 3 file, tài liệu `docs/hoc/iS1-05-string-catalog.md`; `DesignSystemTests` 6/6 xanh, lint và build sạch. Lead rà 2026-12-17: đã sửa đủ 2 Nên sửa + Gợi ý 1 (thống nhất `CFBundleDevelopmentRegion = vi` ở cả `ChiTieu.app` và `Core_DesignSystem.bundle`, thêm dòng ngoại lệ 2026-12-17, bổ sung mục quyết định vào `docs/hoc/iS1-05-string-catalog.md`) Lead rà lại lần 1 (2026-12-17): Đóng được |
 | iS1-06 | Danh mục mặc định | 1,5 | Chưa làm |  |  |
 | iS1-07 | Repository và DI | 2 | Chưa làm |  |  |
 | iS1-08 | Cấu hình (FR-35) | 1,5 | Chưa làm |  |  |
@@ -94,7 +94,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 
 | Ngày | Task | Mục hoãn | Xử lý trước task |
 | --- | --- | --- | --- |
-| 2026-11-19 | iS0-06 | Chuỗi hard-code trong các component DesignSystem ("Âm ...", "trên ...", "ngân sách") | iS1-05 |
+| 2026-11-19 | iS0-06 | Chuỗi hard-code trong các component DesignSystem ("Âm ...", "trên ...", "ngân sách") | iS1-05 (đã xử lý 2026-12-17) |
 | 2026-11-20 | iS0-07 | Khung test 200 câu mới so số lượng giao dịch: cần so từng trường, tính tỉ lệ đúng, đưa câu đã đúng ra khỏi `withKnownIssue` để chặn hồi quy | iS0-09 (đã xử lý 2026-11-20 cho số tiền; các trường khác theo task của chúng) |
 
 ## Ngoại lệ (agent viết hộ)
@@ -112,6 +112,8 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | 2026-12-13 | iS1-02 | Sửa lỗi và hoàn thiện các test chuyển đổi hai chiều trong `Core/Tests/DataTests/EntityMappingTests.swift` | Người dùng xác nhận `ngoại lệ:` sau khi đã tự viết khung `init()` và các test đầu |
 | 2026-12-13 | iS1-03 | Toàn bộ code của task (truy vấn, test), mentor đưa từng bước khi người dùng yêu cầu; người dùng tự dán, tự chạy, trả lời 1–2 câu kiểm tra sau mỗi bước | Người dùng quyết định qua lead: chưa biết truy vấn SwiftData, tự viết quá chậm (xem `docs/prompt-sprint/iS1.md`) |
 | 2026-12-15 | iS1-04 | Toàn bộ code của task (test dữ liệu, migration plan, test store trên đĩa), mentor đưa từng bước khi người dùng yêu cầu; người dùng tự dán, tự chạy, trả lời 1–2 câu kiểm tra sau mỗi bước | Người dùng mở rộng ngoại lệ của iS1-03 qua lead (xem `docs/prompt-sprint/iS1.md`) |
+| 2026-12-16 | iS1-05 | Điền giá trị chuỗi vi và en vào file `.xcstrings`, trừ 1–2 khóa người dùng tự điền; mentor không sửa code Swift | Người dùng quyết định qua lead: chỉ muốn tự điền vài khóa để học cách làm (xem `docs/prompt-sprint/iS1.md`) |
+| 2026-12-17 | iS1-05 | Viết 2 test bản dịch (`testAmountTextAccessibilityLocalization`, `testBudgetProgressCardLocalization`) trong `Core/Tests/DesignSystemTests/DesignSystemTests.swift` | Người dùng xác nhận `ngoại lệ: viết 2 test bản dịch trong DesignSystemTests.swift` sau khi tự tách hàm `static` ở `AmountText` và `BudgetProgressCard` |
 
 ## Nhật ký sprint
 
