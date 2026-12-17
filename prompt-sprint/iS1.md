@@ -79,7 +79,12 @@ Code iS1-02 chưa commit; sửa trên cùng nhánh `task/iS1-02-swiftdata-schema
 
 **Việc ngay bây giờ:** iS1-05 chuyển sang **Cần sửa**, xem "Rà soát của lead (2026-12-17)" trong `docs/hoc/iS1-05-ra-soat.md`: thống nhất ngôn ngữ dự phòng giữa app (`en`) và package (`vi`), lead đề xuất `vi` cho khớp Android; thêm dòng Ngoại lệ 2026-12-17 cho phần test mentor viết hộ. (đã xử lý 2026-12-17: lead rà lại lần 1, Đóng được; ngôn ngữ dự phòng chốt là `vi`)
 
+### Sau rà soát iS1-06 (2026-12-17)
+
+**Việc ngay bây giờ:** iS1-06 chuyển sang **Cần sửa** với 3 mục Nên sửa nhỏ, xem "Rà soát của lead (2026-12-17)" trong `docs/hoc/iS1-06-ra-soat.md`: đổi tên `other_income` thành "Thu khác" / "Other Income" và test không trùng tên; chọn bảng màu (theo Android, hoặc giữ iOS kèm lý do) và tách màu `food_dining` với `groceries`; chú thích lý do cho `@unchecked Sendable`. Ngoại lệ của iS1-06 vẫn áp dụng. (đã xử lý 2026-12-17: lead rà lại lần 1, Đóng được)
+
 **Cho các task sau:**
+5f. iS1-08: mọi lớp bọc `UserDefaults` dùng `@unchecked Sendable` phải có chú thích lý do kèm link tài liệu Apple ("The UserDefaults type is thread-safe"); khi rơi về `.standard` vì App Group lỗi thì ghi log.
 5e. Từ iS1-06: mọi package mới có chuỗi (`Core/Data` cho tên danh mục mặc định, các Feature) dùng cùng ngôn ngữ dự phòng đã chốt ở iS1-05, và cùng cách đọc chuỗi đã ghi trong `docs/hoc/iS1-05-string-catalog.md`.
 5d. Khi thêm `SchemaV2` (task nào đổi schema sau này): bước ghi trong test migration phải tạo store bằng `SchemaV1` một cách tường minh, bước mở lại dùng container thật (V2 kèm `ChiTieuMigrationPlan`); gom `Schema(versionedSchema:)` về một chỗ trong `PersistenceContainer`. Xem Gợi ý 1–2 trong `docs/hoc/iS1-04-ra-soat.md`.
 5b. iS1-07: gọi các hàm trong `DataQueries` bên trong `@ModelActor`, không gọi trên `MainActor`. `calculateBalanceDeltas` lấy mọi giao dịch và chuyển từng bản ghi sang struct; chấp nhận cho MVP, lead sẽ đưa phép đo với 10.000 giao dịch (NFR-03) vào iS3.
@@ -97,7 +102,7 @@ Code iS1-02 chưa commit; sửa trên cùng nhánh `task/iS1-02-swiftdata-schema
 - Sau mỗi bước, hỏi 1–2 câu ngắn để chắc người dùng hiểu đoạn code vừa dán (ví dụ: dòng này lọc gì, bỏ nó đi thì kết quả đổi ra sao). Trả lời chưa đúng thì giải thích lại, không chặn sang bước sau.
 - Vẫn tuân theo các ghi chú 1–4 ở trên, và vẫn qua rà soát của lead như mọi task.
 - Ghi vào cột Ghi chú của iS1-03: "Code do mentor viết theo ngoại lệ của người dùng (2026-12-13)".
-Ngoại lệ này áp dụng cho iS1-03 và **iS1-04** (người dùng mở rộng cho iS1-04 ngày 2026-12-15, cùng cách làm; cột Ghi chú của iS1-04 ghi "Code do mentor viết theo ngoại lệ của người dùng (2026-12-15)"). Muốn dùng cho task khác thì người dùng báo lead để ghi thêm.
+Ngoại lệ này áp dụng cho iS1-03, **iS1-04** và **iS1-06** (người dùng mở rộng cho iS1-04 ngày 2026-12-15 và cho iS1-06 ngày 2026-12-17, cùng cách làm; với iS1-06 ghi "Code do mentor viết theo ngoại lệ của người dùng (2026-12-17)"; cột Ghi chú của iS1-04 ghi "Code do mentor viết theo ngoại lệ của người dùng (2026-12-15)"). Muốn dùng cho task khác thì người dùng báo lead để ghi thêm.
 
 **Phạm vi iS1-04 (lead nhắc, 2026-12-15):** test số dư, khoảng ngày, cộng dồn danh mục con và lọc xóa mềm khi đọc đã có ở iS1-03 (`DataQueriesTests`), không viết lại. Tập trung vào: test sửa entity đang có (riêng ví: `createdAt` và thứ tự không đổi, ghi chú 5a); xóa mềm theo luồng ghi (đặt `deletedAt`, lưu, giao dịch biến mất khỏi danh sách và số dư; xóa `deletedAt` thì quay lại); `SchemaMigrationPlan` chỉ có `SchemaV1`, truyền vào cả container thật lẫn container trong bộ nhớ (ghi chú 5); test mở lại store trên đĩa trong thư mục tạm qua đúng hàm tạo container. Đưa phương án để người dùng chọn cách cho hàm tạo container nhận đường dẫn tạm khi test.
 
@@ -112,3 +117,10 @@ Ngoại lệ này áp dụng cho iS1-03 và **iS1-04** (người dùng mở rộ
 - Ngoài: chữ giữ chỗ trong các Feature và nút "Onboarding" tạm (thay ở iS1-09 trở đi); chuỗi trong `#if DEBUG`; tên danh mục mặc định (iS1-06 tạo catalog cho `Core/Data`); dữ liệu người dùng nhập.
 - Bẫy cần dạy rõ: trong Swift package, mặc định tra bản dịch ở bundle của app, phải chỉ `bundle: .module`; nếu quên, Preview vẫn hiện chuỗi gốc mà không báo lỗi.
 - Kiểm với tài liệu Apple và ghi vào `docs/hoc/`: app cần khai báo gì để iOS hiện mục chọn ngôn ngữ trong Cài đặt (cần cho iS1-12). Không tìm được nguồn thì ghi "chưa kiểm chứng".
+
+**Phạm vi iS1-06 (lead nhắc, 2026-12-17):**
+- 18 danh mục như S1-05 bên Android (`DefaultCategories.kt` trên GitHub): 13 chi gồm 12 khóa trong `docs/shared/parser/category_keywords.json` cộng `other_expense` (`CategoryDictionary.expenseFallback`), 5 thu (`income_salary`, `income_bonus`, `income_gift`, `income_investment`, `other_income`). Không có danh mục con mặc định. Icon SF Symbols tương ứng icon Material của Android; màu lấy lại bảng màu Android, viết hex.
+- Danh mục mặc định lưu `seedKey`, `name` để trống (Android `name = null`; struct `Category` đã cho phép từ iS1-01). Tên hiển thị tra String Catalog của `Core/Data` theo `seedKey` (thêm `resources` cho target `Data`, ngôn ngữ dự phòng `vi` theo ghi chú 5e); người dùng đã đổi tên thì dùng tên đó. Đưa phương án chỗ đặt hàm lấy tên hiển thị để người dùng chọn.
+- Chỉ seed một lần bằng cờ "đã seed" lưu trong UserDefaults của App Group, seeder nhận cờ qua protocol để test thay được. Không dựa vào việc kiểm `seedKey` đã có hay chưa, vì sẽ tạo lại danh mục người dùng đã xóa. Ở iS1-08 cờ này có thể gộp vào `UserPreferences`. Đưa phương án chỗ gọi seeder (ví dụ lúc khởi động trong `ChiTieuApp`, sau khi mở container).
+- Test: tập `seedKey` đã seed bằng các khóa của từ điển parser cộng `other_expense` (đọc thẳng file JSON dùng chung như `ParserTests`); seed lần hai không thêm; xóa một danh mục rồi seed lại thì không quay lại; mỗi `seedKey` có tên ở cả vi và en.
+- Để sau: khi bật iCloud ở iS8, hai thiết bị cùng seed sẽ ra bộ trùng, gộp theo `seedKey`.
