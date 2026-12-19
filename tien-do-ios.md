@@ -116,6 +116,7 @@ Trạng thái: Chưa làm · Đang làm · Chờ rà soát · Cần sửa · Xon
 | 2026-12-17 | iS1-05 | Viết 2 test bản dịch (`testAmountTextAccessibilityLocalization`, `testBudgetProgressCardLocalization`) trong `Core/Tests/DesignSystemTests/DesignSystemTests.swift` | Người dùng xác nhận `ngoại lệ: viết 2 test bản dịch trong DesignSystemTests.swift` sau khi tự tách hàm `static` ở `AmountText` và `BudgetProgressCard` |
 | 2026-12-17 | iS1-06 | Toàn bộ code của task (danh sách danh mục mặc định, catalog tên vi/en, seeder và cờ seed một lần, test), mentor đưa từng bước khi người dùng yêu cầu; người dùng tự dán, tự chạy, trả lời 1–2 câu kiểm tra sau mỗi bước | Người dùng mở rộng ngoại lệ của iS1-03 qua lead (xem `docs/prompt-sprint/iS1.md`) |
 | 2026-12-17 | iS1-06 | Áp dụng trực tiếp các mục sửa sau rà soát của lead vào 4 file (`DefaultCategories.swift`, `CategorySeeder.swift`, `Localizable.xcstrings`, `CategorySeederTests.swift`) | Người dùng xác nhận `ngoại lệ: áp dụng các mục sửa sau rà soát iS1-06 vào 4 file` |
+| 2026-12-19 | iS1-07 | Toàn bộ code của task (protocol và cài đặt `@ModelActor` của repository, luật bí danh và chặn xóa, DI, fake, test), mentor đưa từng bước khi người dùng yêu cầu; người dùng tự dán, tự chạy, trả lời 1–2 câu kiểm tra sau mỗi bước | Người dùng mở rộng ngoại lệ của iS1-03 qua lead (xem `docs/prompt-sprint/iS1.md`) |
 
 ## Nhật ký sprint
 
